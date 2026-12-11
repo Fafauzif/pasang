@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#172d29">
+<meta name="description" content="PASANG menelusuri ingatan maritim Muara Baru dan Penjaringan melalui arsip dwibahasa, jejak rob, dan peta GIS interaktif.">
+<title>PASANG | Muara Baru &amp; Penjaringan</title>
+<link rel="icon" type="image/svg+xml" href="assets/pasang-mark.svg">
+<link rel="preload" href="assets/fonts/Fraunces_400Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/archive.css">
+<link rel="stylesheet" href="css/guide.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/"}}</script>
+</head>
+<body class="cover-view">
+<svg class="icon-bank" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="i-wave" viewBox="0 0 40 40"><path d="M2 23c6 0 11-1 15-4 4-3 7-9 10-11 4-3 9-2 11 0-4-1-6 2-7 5-2 7-5 12-12 14-6 2-12 0-17 2zm0 9c7-2 12 0 18-2 6-2 11-6 15-13l3-5v9c-4 7-9 11-16 13-8 2-13-1-20 2z" fill="currentColor"/><circle cx="12" cy="11" r="5" fill="currentColor"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M3 4q6-1 9 2 3-3 9-2v15q-5-1-9 1-4-2-9-1zM12 6v14"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M3 7h6m5 0h7M3 17h11m5 0h2"/><circle cx="11.5" cy="7" r="2.5"/><circle cx="16.5" cy="17" r="2.5"/></symbol>
+<symbol id="i-audio" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+<symbol id="i-muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l5 6m0-6-5 6"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="m2 6 6-3 8 3 6-3v15l-6 3-8-3-6 3zM8 3v15m8-12v15"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM3 13l9 5 9-5M3 17l9 5 9-5"/></symbol>
+<symbol id="i-index" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h4"/></symbol>
+<symbol id="i-cross" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="i-locate" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/><circle cx="12" cy="12" r="3"/></symbol>
+</svg>
+<canvas id="world" aria-label="Muara Baru dan Penjaringan, ruang tiga dimensi" tabindex="0"></canvas>
+<div id="app">
+<header class="masthead">
+  <div class="identity"><svg aria-hidden="true" class="brand-mark"><use href="#i-wave"/></svg><b class="wordmark">PASANG</b><span class="brand-meaning" data-id="Pesisir, Arsip, Narasi &amp; Ingatan" data-en="Coast, Archive, Narrative &amp; Memory">Pesisir, Arsip, Narasi &amp; Ingatan</span></div>
+</header>
+<main id="intro">
+  <section class="cover-copy" aria-labelledby="place-title">
+    <div class="cover-edition"><span data-id="Modul 01" data-en="Module 01">Modul 01</span><span data-id="Jakarta Utara" data-en="North Jakarta">Jakarta Utara</span></div>
+    <h1 id="place-title">Muara Baru<br><em>&amp; Penjaringan</em></h1>
+    <p data-t="lead" class="cover-lead">Ketika tanggul menutup laut, apa yang tersisa dalam ingatan sebuah kampung?</p>
+    <p class="cover-how" data-id="Kamu akan berjalan 450 m di dermaga dan berhenti di 5 titik. Di tiap titik ada kartu pendek untuk dibaca. Sepanjang jalan, kamu mengumpulkan 4 kata yang jarang muncul di data iklim resmi. Sekitar 10 menit." data-en="You walk 450 m along a pier and stop at 5 spots. Each spot has a short card to read. Along the way you collect 4 words that official climate data rarely mentions. About 10 minutes.">Kamu akan berjalan 450 m di dermaga dan berhenti di 5 titik. Di tiap titik ada kartu pendek untuk dibaca. Sepanjang jalan, kamu mengumpulkan 4 kata yang jarang muncul di data iklim resmi. Sekitar 10 menit.</p>
+    <div class="cover-actions">
+      <button id="enter" class="enter" data-action="start" disabled><span data-id="Mulai tur (±10 menit)" data-en="Start the walk (about 10 min)">Mulai tur (±10 menit)</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+      <div class="cover-links">
+        <button id="free-explore" class="text-route" data-action="explore" disabled><svg class="icon"><use href="#i-locate"/></svg><span data-id="Jelajah sendiri" data-en="Explore on my own">Jelajah sendiri</span></button>
+        <button class="text-route archive-open" data-action="archive"><svg class="icon"><use href="#i-book"/></svg><span data-id="Sumber data" data-en="Sources">Sumber data</span></button>
+      </div>
+    </div>
+    <div class="load-strip" id="loader" aria-live="polite"><progress id="progress" value="0" max="100"></progress><span id="load-status">Memuat ruang 3D…</span></div>
+  </section>
+  <p class="cover-colophon"><span>PILMAPRES FIB UI 2027</span><span class="plate-note" data-id="Rekonstruksi kuratorial berbasis arsip" data-en="Curatorial reconstruction from archival sources">Rekonstruksi kuratorial berbasis arsip</span></p>
+</main>
+
+<dialog id="orientation" aria-labelledby="orientation-title" aria-describedby="orientation-route orientation-instructions">
+  <span class="orientation-kicker" data-id="Sebelum mulai" data-en="Before you start">Sebelum mulai</span>
+  <h2 id="orientation-title" data-id="Empat kata dari pesisir" data-en="Four words from the shore">Empat kata dari pesisir</h2>
+  <p id="orientation-route"><span data-id="Kamu akan berjalan 450 m dan melihat tempat yang sama di tahun 1990-an, 2026, dan 2045. Di jalan, kumpulkan empat kata yang jarang masuk data iklim resmi:" data-en="You will walk 450 m and see the same place in the 1990s, 2026 and 2045. Along the way, collect four words that official climate data rarely mentions:">Kamu akan berjalan 450 m dan melihat tempat yang sama di tahun 1990-an, 2026, dan 2045. Di jalan, kumpulkan empat kata yang jarang masuk data iklim resmi:</span> <em>tris</em>, <em>banjir rob</em>, <em>rumah panggung</em>, <span data-id="dan" data-en="and">dan</span> <em>langgar</em>.</p>
+  <p id="orientation-goal"><b data-id="Cara mainnya:" data-en="How it works:">Cara mainnya:</b> <span data-id="jalan ke lingkaran bercahaya, lalu tekan E untuk membaca kartunya. Ada 5 lingkaran. Kartu 1 sampai 4 menambah hitungan kata di tombol Kata (0/4). Setelah lingkaran ke-5, buka Sintesis." data-en="walk to a glowing circle, then press E to read its card. There are 5 circles. Cards 1 to 4 add to the word count on the Words button (0/4). After circle 5, open the Synthesis.">jalan ke lingkaran bercahaya, lalu tekan E untuk membaca kartunya. Ada 5 lingkaran. Kartu 1 sampai 4 menambah hitungan kata di tombol Kata (0/4). Setelah lingkaran ke-5, buka Sintesis.</span></p>
+  <p id="orientation-instructions" data-id="Di komputer: jalan dengan WASD atau tombol panah, seret mouse untuk menoleh, E untuk membaca, Spasi untuk lanjut ke titik berikutnya. Di layar sentuh: pakai stik di kiri bawah untuk jalan, geser layar untuk menoleh, ketuk Baca." data-en="On a computer: walk with WASD or the arrow keys, drag the mouse to look around, press E to read, and Space to go to the next stop. On a touch screen: use the stick at bottom left to walk, drag the screen to look, and tap Read.">Di komputer: jalan dengan WASD atau tombol panah, seret mouse untuk menoleh, E untuk membaca, Spasi untuk lanjut ke titik berikutnya. Di layar sentuh: pakai stik di kiri bawah untuk jalan, geser layar untuk menoleh, ketuk Baca.</p>
+  <button id="orientation-start" class="enter" data-action="begin" autofocus><span data-id="Mulai jalan" data-en="Start walking">Mulai jalan</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+</dialog>
+
+<button data-hud-obstacle data-chrome-group="tools" id="tools-toggle" data-local="tools" aria-expanded="false" aria-controls="tools-sheet"><svg class="icon"><use href="#i-sliders"/></svg><span data-id="Menu" data-en="Menu">Menu</span></button>
+<div id="tools-sheet">
+  <div class="top-actions">
+    <div class="switch-lang cover-languages" aria-label="Bahasa / Language"><button data-action="lang" data-value="id" lang="id" aria-label="Bahasa Indonesia" aria-pressed="true">ID</button><button data-action="lang" data-value="en" lang="en" aria-label="English" aria-pressed="false">EN</button></div>
+    <button data-hud-obstacle data-chrome-group="trail" data-action="notebook" id="notebook-button" hidden><svg class="icon"><use href="#i-book"/></svg><span class="notebook-title">Kata</span><span class="notebook-count">0/4</span></button>
+    <button data-hud-obstacle data-chrome-group="settings" id="settings" data-local="settings" aria-haspopup="dialog"><span class="language-code">ID / EN</span><svg class="icon"><use href="#i-sliders"/></svg></button>
+  </div>
+  <div data-hud-obstacle data-chrome-group="explorer" id="dock">
+    <button id="map" data-action="aerial"><svg class="icon"><use href="#i-map"/></svg><span data-t="map">Peta GIS</span><kbd>M</kbd></button>
+    <button id="mode-toggle" data-action="mode"><span data-id="Mode Jelajah" data-en="Explore mode">Mode Jelajah</span></button>
+    <div class="era-group"><span class="dock-label" data-t="time">Linimasa</span><div id="eras"><button data-action="era" data-value="0">1990-an</button><button data-action="era" data-value="1">2026</button><button data-action="era" data-value="2">2045</button></div></div>
+    <div class="lens-group"><span class="dock-label" data-t="lens">Lensa</span><div class="lens-pills"><button data-action="lens" data-value="memory"><svg class="icon"><use href="#i-eye"/></svg><span data-t="memory">Ingatan</span></button><button data-action="lens" data-value="data"><svg class="icon"><use href="#i-layers"/></svg><span>Data</span></button></div></div>
+    <div class="measure-tools">
+      <details data-hud-obstacle id="transect" hidden><summary data-t="transect">Penampang skematis</summary><div class="transect-sheet"><p data-t="schematicHint"></p><p data-t="rates"></p><p id="scenario" hidden></p><button data-action="aerial" data-t="readMap">Buka peta elevasi ↗</button></div></details>
+      <button data-hud-obstacle id="gis" data-action="gis" hidden><svg class="icon"><use href="#i-layers"/></svg><span data-t="gis">GIS &amp; satelit</span></button>
+    </div>
+  </div>
+</div>
+
+<div id="hud" hidden>
+  <div id="arrival-banner" role="status" aria-live="polite" hidden></div>
+  <div class="hud-top">
+    <div class="chapter-switch">
+      <button data-hud-obstacle data-chrome-group="route" id="chapter-trigger" aria-expanded="false" aria-controls="chapters" data-local="chapters">
+        <span class="route-copy"><span class="chapter-text"><b id="zoneNo"></b><span id="viewName"></span></span><span id="guided-objective"><span class="objective-question"></span><span id="guided-distance" hidden></span></span></span>
+        <svg class="icon" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <nav data-hud-obstacle id="chapters" hidden aria-label="Bab pesisir">
+        <div class="route-length"><span data-id="Rute pameran" data-en="Exhibition route">Rute pameran</span><b>450 m</b></div>
+        <button data-action="zone" data-value="0"><span class="chapter-num">01</span><span class="chapter-n"></span><i aria-hidden="true">→</i></button>
+        <button data-action="zone" data-value="1"><span class="chapter-num">02</span><span class="chapter-n"></span><i aria-hidden="true">→</i></button>
+        <button data-action="zone" data-value="2"><span class="chapter-num">03</span><span class="chapter-n"></span><i aria-hidden="true">→</i></button>
+        <button data-action="zone" data-value="3"><span class="chapter-num">04</span><span class="chapter-n"></span><i aria-hidden="true">→</i></button>
+        <div class="route-eras"><span data-t="time">Linimasa</span><div><button data-action="era" data-value="0">1990-an</button><button data-action="era" data-value="1">2026</button><button data-action="era" data-value="2">2045</button></div></div>
+      </nav>
+    </div>
+    <button data-hud-obstacle id="compare-station" data-action="compare" hidden></button>
+  </div>
+  <div data-hud-obstacle id="mapTools" hidden><button data-action="zoom" data-value="0.8" aria-label="Zoom in">+</button><button data-action="zoom" data-value="1.25" aria-label="Zoom out">−</button></div>
+  <div class="field-tools" data-hud-obstacle data-chrome-group="progression">
+    <button id="guide-prev" data-action="prev" hidden><span aria-hidden="true">←</span><span class="prev-text"></span></button>
+    <button id="inspect" data-action="inspect"><kbd>E</kbd><span data-t="inspect">Baca jejak</span></button>
+    <button id="guide-next" data-action="next" hidden><span class="next-text"></span><span aria-hidden="true">→</span></button>
+  </div>
+  <div data-hud-obstacle id="mapCredit" hidden><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors</a> · Copernicus DEM</div>
+  <div data-hud-obstacle data-chrome-group="joystick" id="joystick" hidden aria-hidden="true"><i id="stick"></i></div>
+</div>
+<dialog id="settings-panel" aria-labelledby="settings-heading"><div class="settings-head"><h2 id="settings-heading" data-t="settings">Pengaturan</h2><form method="dialog"><button class="square"><svg class="icon"><use href="#i-cross"/></svg></button></form></div>
+<fieldset class="settings-language"><legend data-id="Bahasa" data-en="Language">Bahasa</legend><div class="quality-options"><button data-action="lang" data-value="id" lang="id" aria-pressed="true">Indonesia</button><button data-action="lang" data-value="en" lang="en" aria-pressed="false">English</button></div></fieldset>
+<fieldset><legend data-t="quality">Kualitas visual</legend><div class="quality-options"><button data-action="quality" data-value="low" data-t="low">Rendah</button><button data-action="quality" data-value="balanced" data-t="balanced">Seimbang</button><button data-action="quality" data-value="high" data-t="high">Tinggi</button></div></fieldset>
+<label class="setting-line range-row" for="eraRange"><span data-t="eraSlider">Jelajahi linimasa</span><input id="eraRange" type="range" min="0" max="2" step=".01" value="0" data-input="era"></label>
+<div class="setting-line"><label for="reduced" data-t="reduce">Kurangi gerakan</label><button id="reduced" data-action="reduced" role="switch" class="switch" aria-checked="false"><i></i></button></div>
+<div class="setting-line"><span data-t="sound">Suasana pesisir</span><button class="audio-button" data-action="muted"><svg class="icon"><use href="#i-muted"/></svg><span id="audioState"></span></button></div>
+<label class="setting-line" for="volume"><span>Volume</span><input id="volume" type="range" data-input="volume" min="0" max="1" step=".01"></label>
+<details id="guide" open><summary data-t="controls">Panduan navigasi</summary><p id="keysGuide"></p></details>
+</dialog></div>
+<div id="archive-root"></div>
+<noscript>Aktifkan JavaScript untuk menjelajahi PASANG. <a href="data/grounded_cultural_ledger.json">Buka arsip budaya / Open cultural ledger</a>.</noscript>
+<script type="module" src="js/main.js"></script>
+</body></html>

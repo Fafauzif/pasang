@@ -1,0 +1,19 @@
+{
+  "bbox": [
+    106.792,
+    -6.126,
+    106.814,
+    -6.098
+  ],
+  "date_early": "2018-04-05",
+  "early_local_cloud_pct": 0.35,
+  "date_late": "2025-08-26",
+  "late_local_cloud_pct": 0.0,
+  "water_mndwi_gt0_pct_early": 46.96,
+  "water_mndwi_gt0_pct_late": 44.9,
+  "water_change_pct_pts": -2.06,
+  "vegetation_ndvi_gt025_pct_early": 12.27,
+  "vegetation_ndvi_gt025_pct_late": 16.39,
+  "built_ndbi_gt0_pct_early": 36.13,
+  "built_ndbi_gt0_pct_late": 36.74
+}

@@ -1,0 +1,10 @@
+#spatial-anchors{position:fixed;inset:0;z-index:3;pointer-events:none}
+#spatial-anchors[hidden],#spatial-anchors [hidden],body.field-reading #spatial-anchors{display:none!important}
+.world-pin,.focal-mark{position:absolute;top:0;left:0}
+.world-pin{pointer-events:auto;cursor:pointer;max-width:180px;min-height:44px;min-width:44px;padding:8px 12px;color:#fff4d7;background:#243a32;border:1px solid #e2c69b;border-radius:3px;font:600 13px/1.25 var(--sans,system-ui);text-align:left}
+.world-pin:hover,.world-pin:focus-visible{color:#252a24;background:#ffe0ab;outline:2px solid #28372e;outline-offset:1px}
+.pin-leader{position:absolute;display:block;height:1px;background:#fff3d4;box-shadow:0 1px 1px #22382c;transform-origin:left center;pointer-events:none}
+.focal-mark{width:14px;height:14px;display:grid;place-items:center;pointer-events:none}
+.focal-mark:after{content:'';width:7px;height:7px;border:2px solid #fff4d5;background:#846343;transform:rotate(45deg);box-shadow:0 0 0 1px #393d32}
+@media(max-width:700px){.world-pin{max-width:132px;padding:5px 8px}}
+.focal-mark{width:30px;height:30px;pointer-events:auto;cursor:pointer;margin:-8px 0 0 -8px}

@@ -1,0 +1,11 @@
+{
+  "1990_1999_mean_temp_c": 26.18,
+  "2017_2026_mean_temp_c": 27.08,
+  "temp_shift_c": 0.9,
+  "1990_1999_avg_precip_mm": 2187.0,
+  "2017_2025_avg_precip_mm": 2294.0,
+  "1990_1999_avg_extreme_rain_days": 16.8,
+  "2017_2025_avg_extreme_rain_days": 19.8,
+  "peak_precip_year": 2025,
+  "peak_precip_mm": 3003.9
+}

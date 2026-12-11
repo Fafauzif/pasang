@@ -1,0 +1,152 @@
+[
+  {
+    "id": "C01",
+    "title": "Nizam Zachman ocean fishing port",
+    "summary_id": "KKP mencatat pembangunan pelabuhan dimulai pada 1980 dan peresmian berlangsung pada 17 Juli 1984.",
+    "summary_en": "KKP records construction starting in 1980 and inauguration on 17 July 1984.",
+    "physical_anchor_type": "fishing-port",
+    "place": "Muara Baru",
+    "source_url": "https://www.kkp.go.id/unit-kerja/djpt/upt/pelabuhan-perikanan-samudera-nizam-zachman-jakarta.html",
+    "claim_boundary": "Institutional history and location. Household histories or precise historical layouts require separate evidence. [UNVERIFIED / AUTHORED FICTION BOUNDARY] applies to any inferred character or street narrative."
+  },
+  {
+    "id": "C02",
+    "title": "Pasar Ikan Modern Muara Baru",
+    "summary_id": "Pasar Ikan Modern diresmikan pada 13 Maret 2019 dan memiliki fasilitas bongkar muat serta ruang pendingin.",
+    "summary_en": "The modern fish market opened on 13 March 2019 and includes loading and chilling facilities.",
+    "physical_anchor_type": "fish-market",
+    "place": "Muara Baru",
+    "source_url": "https://www.setneg.go.id/baca/index/presiden_resmikan_pasar_ikan_modern_muara_baru",
+    "claim_boundary": "An inauguration record and stated facilities. Its dates do not establish the current sequence of work at every stall or refer to historic Pasar Ikan. [UNVERIFIED / AUTHORED FICTION BOUNDARY] applies to any inferred character or street narrative."
+  },
+  {
+    "id": "C03",
+    "title": "Historical Muara Baru fish-auction workflow",
+    "summary_id": "Survei tesis UI mendokumentasikan pembongkaran, penyortiran, penimbangan, pelabelan dan alur jual beli melalui pedagang besar.",
+    "summary_en": "A UI thesis survey documented unloading, sorting, weighing, labelling and sales mediated by wholesalers.",
+    "physical_anchor_type": "TPI",
+    "place": "Muara Baru",
+    "source_url": "https://lib.ui.ac.id/file?file=digital%2Fold13%2F125614-T+26281-Potensi+penerimaan-Metodologi.pdf#page=3",
+    "claim_boundary": "Use as a historical workflow documented in a 2009 thesis. Contemporary schedules, prices and participants are unverified. [UNVERIFIED / AUTHORED FICTION BOUNDARY] applies to any inferred character or street narrative."
+  },
+  {
+    "id": "C04",
+    "title": "Kampung Pojok boat access",
+    "summary_id": "Studi Kampung Pojok mendokumentasikan penggunaan perahu menuju kapal di seberang tanggul setelah jembatan rusak diterjang rob.",
+    "summary_en": "A Kampung Pojok study documents boat access to vessels beyond the seawall after tidal flooding damaged the connecting bridge.",
+    "physical_anchor_type": "perahu/seawall",
+    "place": "Muara Baru",
+    "source_url": "https://journal.unindra.ac.id/index.php/estoria/article/download/2192/1413#page=9",
+    "claim_boundary": "Observation, mapping and named interview date concern study-era conditions. Present route status and individual journeys need local verification. [UNVERIFIED / AUTHORED FICTION BOUNDARY] applies to any inferred character or street narrative."
+  },
+  {
+    "id": "C05",
+    "title": "Flood adaptation and relocation costs",
+    "summary_id": "Studi partisipatif mencatat kekhawatiran atas jarak kerja dan ongkos transportasi saat membahas tawaran relokasi.",
+    "summary_en": "A participatory study recorded concerns about distance to work and transport costs in discussions of relocation offers.",
+    "physical_anchor_type": "housing",
+    "place": "Muara Baru",
+    "source_url": "https://lintar.untar.ac.id/repository/penelitian/buktipenelitian_10323003_3A190924201241.pdf#page=9",
+    "claim_boundary": "Study accounts and proposed responses. Individual addresses, prevalence and future relocation outcomes are unverified. [UNVERIFIED / AUTHORED FICTION BOUNDARY] applies to any inferred character or street narrative."
+  },
+  {
+    "id": "C06",
+    "title": "Pasar Heksagon and the heritage fish-auction site",
+    "summary_id": "Panduan cagar budaya mencatat Pasar Heksagon sebagai bekas Pasar Luar Batang dan mencantumkan Tempat Pelelangan Ikan sebagai objek tersendiri.",
+    "summary_en": "The conservation guide lists Pasar Heksagon as the former Pasar Luar Batang and separately lists the fish auction site.",
+    "physical_anchor_type": "historic-market/TPI",
+    "place": "Pasar Ikan, Penjaringan",
+    "source_url": "https://dinaskebudayaan.jakarta.go.id/content/bukudigital_2025/PanduanPemugaranCagarBudaya_20x23cm_09-Isi.pdf#page=24",
+    "claim_boundary": "Heritage inventory. This does not establish present-day auction operations at either site. [UNVERIFIED / AUTHORED FICTION BOUNDARY] applies to any inferred character or street narrative."
+  },
+  {
+    "id": "C07",
+    "title": "Museum Bahari and the former West Warehouses",
+    "summary_id": "Museum Bahari menempati bagian gudang komoditas VOC dan diresmikan pada 7 Juli 1977.",
+    "summary_en": "Museum Bahari occupies former VOC commodity warehouses and opened on 7 July 1977.",
+    "physical_anchor_type": "warehouse/museum",
+    "place": "Pasar Ikan, Penjaringan",
+    "source_url": "https://museum.kemenbud.go.id/museum/profile/museum%2Bbahari",
+    "claim_boundary": "Museum-record chronology. A reconstruction of historic goods, labour or sightlines in a specific room needs further evidence. [UNVERIFIED / AUTHORED FICTION BOUNDARY] applies to any inferred character or street narrative."
+  },
+  {
+    "id": "C08",
+    "title": "Menara Syahbandar",
+    "summary_id": "Menara Syahbandar memantau keluar masuk kapal dan berfungsi sebagai kantor pabean.",
+    "summary_en": "The port tower monitored shipping and served as a customs office.",
+    "physical_anchor_type": "watchtower/customs",
+    "place": "Pasar Ikan, Penjaringan",
+    "source_url": "https://museum.kemenbud.go.id/museum/profile/museum%2Bbahari",
+    "claim_boundary": "Museum-record function. Historical sightlines and vessel positions require further records. [UNVERIFIED / AUTHORED FICTION BOUNDARY] applies to any inferred character or street narrative."
+  },
+  {
+    "id": "C09",
+    "title": "Masjid Jami Keramat Luar Batang",
+    "summary_id": "Masjid dan makam keramat menjadi tujuan ziarah. Kajian ruang pra-penggusuran menunjukkan area masjid sebagai ruang yang paling terintegrasi.",
+    "summary_en": "The mosque and tomb are a pilgrimage destination. A pre-eviction spatial study found the mosque area was the most integrated space.",
+    "physical_anchor_type": "mosque",
+    "place": "Luar Batang, Penjaringan",
+    "source_url": "https://ejournal.gunadarma.ac.id/index.php/dekons/article/download/7358/2736#page=1",
+    "claim_boundary": "Use for public heritage and documented spatial configuration. Private devotions, dialogue and any specific langgar are unverified. [UNVERIFIED / AUTHORED FICTION BOUNDARY] applies to any inferred character or street narrative."
+  },
+  {
+    "id": "C10",
+    "title": "Multiethnic settlement",
+    "summary_id": "Kajian lapangan pra-penggusuran mencatat warga Bugis, Betawi, Jawa dan Makassar di kawasan penelitian.",
+    "summary_en": "Pre-eviction fieldwork recorded Bugis, Betawi, Javanese and Makassar residents in the study area.",
+    "physical_anchor_type": "kampung/public lane",
+    "place": "Luar Batang and Kampung Akuarium, Penjaringan",
+    "source_url": "https://ejournal.gunadarma.ac.id/index.php/dekons/article/download/7358/2736#page=1",
+    "claim_boundary": "Historical qualitative evidence for the study area. It supplies no ethnic shares, assigned household identities or present census. [UNVERIFIED / AUTHORED FICTION BOUNDARY] applies to any inferred character or street narrative."
+  },
+  {
+    "id": "C11",
+    "title": "Net repair and schooner labour",
+    "summary_id": "Penelitian mencatat bengkel reparasi jaring di Pasar Ikan serta bongkar muat manual sekunar kayu Makassar di Sunda Kelapa.",
+    "summary_en": "Researchers recorded net-repair workshops at Pasar Ikan and hand loading and unloading of wooden Makassar schooners at Sunda Kelapa.",
+    "physical_anchor_type": "net-workshop/wharf",
+    "place": "Pasar Ikan and Sunda Kelapa",
+    "source_url": "https://wrap.warwick.ac.uk/id/eprint/91544/7/WRAP-undoing-ruination-Jakarta-life-wasted-landscape-Elias-2017.pdf#page=3",
+    "claim_boundary": "Study-era record before eviction. Workshop continuity, vessel labels and named workers require separate evidence. [UNVERIFIED / AUTHORED FICTION BOUNDARY] applies to any inferred character or street narrative."
+  },
+  {
+    "id": "C12",
+    "title": "Eviction, return and organising",
+    "summary_id": "Sesudah penggusuran April 2016, warga kembali dan membangun hunian darurat. Perempuan berperan sebagai pengorganisasi dan juru bicara.",
+    "summary_en": "After the April 2016 eviction, residents returned and created makeshift shelters. Women took visible roles as organisers and spokespeople.",
+    "physical_anchor_type": "cleared-site/community shelter",
+    "place": "Kampung Akuarium, Penjaringan",
+    "source_url": "https://wrap.warwick.ac.uk/id/eprint/91544/7/WRAP-undoing-ruination-Jakarta-life-wasted-landscape-Elias-2017.pdf#page=3",
+    "claim_boundary": "Published field accounts support eviction and collective action. Individual experiences, audio and first-person dialogue require permission and evidence. [UNVERIFIED / AUTHORED FICTION BOUNDARY] applies to any inferred character or street narrative."
+  },
+  {
+    "id": "C13",
+    "title": "First phase of Kampung Susun Akuarium",
+    "summary_id": "Pemerintah DKI meresmikan tahap pertama Kampung Susun Akuarium pada 17 Agustus 2021 dan melaporkan 107 unit hunian.",
+    "summary_en": "DKI inaugurated the first phase of Kampung Susun Akuarium on 17 August 2021 and reported 107 homes.",
+    "physical_anchor_type": "housing-cooperative/site",
+    "place": "Kampung Akuarium, Penjaringan",
+    "source_url": "https://www.jakarta.go.id/siaran-pers/2426-SP-HMS-08-2021",
+    "claim_boundary": "Government release on phase one. It leaves individual outcomes and continued access to livelihoods open. [UNVERIFIED / AUTHORED FICTION BOUNDARY] applies to any inferred character or street narrative."
+  },
+  {
+    "id": "C14",
+    "title": "Bugis-style stilt-house adaptation",
+    "summary_id": "Studi lapangan mendokumentasikan perubahan penggunaan ruang bawah rumah panggung Bugis seiring rembesan air laut.",
+    "summary_en": "Fieldwork documented changes in how people used space beneath Bugis-style stilt houses as seawater seeped in.",
+    "physical_anchor_type": "stilt-house",
+    "place": "Kamal Muara, Penjaringan; comparator",
+    "source_url": "https://publikasi.mercubuana.ac.id/index.php/virtuvian/article/download/6197/pdf#page=1",
+    "claim_boundary": "Kamal Muara comparator. A particular Muara Baru house, form or family lineage requires local evidence. [UNVERIFIED / AUTHORED FICTION BOUNDARY] applies to any inferred character or street narrative."
+  },
+  {
+    "id": "C15",
+    "title": "Masjid Waladuna and the seawall",
+    "summary_id": "Liputan lapangan memotret Masjid Waladuna di sisi laut tanggul. Ketua lingkungan yang diwawancarai mengenang salat Jumat dan kegiatan berkumpul di masjid tersebut.",
+    "summary_en": "On-site reporting photographed Masjid Waladuna on the seaward side of the wall. An interviewed neighborhood leader recalled Friday prayers and gatherings there.",
+    "physical_anchor_type": "mosque/seawall",
+    "place": "Muara Baru, Penjaringan",
+    "source_url": "https://kumparan.com/kumparannews/warga-muara-baru-hidup-di-tanah-lebih-rendah-dari-lautan-berharap-tanggul-kuat-2512YHpyNkm",
+    "claim_boundary": "Visual location and attributed recollection are documented. Specific causes, dates of discontinued use, private memories and character dialogue require separate evidence. [UNVERIFIED / AUTHORED FICTION BOUNDARY]"
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "total_buildings": 5170,
+  "at_or_below_0m": 452,
+  "at_or_below_0m_pct": 8.74,
+  "at_or_below_1m": 789,
+  "at_or_below_1m_pct": 15.26,
+  "at_or_below_2m": 2329,
+  "at_or_below_2m_pct": 45.05,
+  "min_building_elev_m": -4.0,
+  "max_building_elev_m": 7.0,
+  "mean_building_elev_m": 2.95
+}

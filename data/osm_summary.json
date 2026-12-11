@@ -1,0 +1,290 @@
+{
+  "bbox": "-6.126,106.792,-6.098,106.814",
+  "total_elements": 34262,
+  "buildings_count": 5170,
+  "roads_count": 1058,
+  "water_and_coastal_structures_count": 84,
+  "landmarks_count": 126,
+  "sample_named_landmarks": [
+    {
+      "name": "TPS RW.017",
+      "amenity": "waste_disposal",
+      "historic": null,
+      "lat": -6.12149,
+      "lon": 106.803836
+    },
+    {
+      "name": "Sushi Massa",
+      "amenity": "restaurant",
+      "historic": null,
+      "lat": -6.101463,
+      "lon": 106.800013
+    },
+    {
+      "name": "Botol car",
+      "amenity": "car_rental",
+      "historic": null,
+      "lat": -6.124412,
+      "lon": 106.805175
+    },
+    {
+      "name": "Bank Mandiri",
+      "amenity": "bank",
+      "historic": null,
+      "lat": -6.124712,
+      "lon": 106.7967
+    },
+    {
+      "name": "SPBU 34 - 14412",
+      "amenity": "fuel",
+      "historic": null,
+      "lat": -6.107209,
+      "lon": 106.800686
+    },
+    {
+      "name": "SPBU 3414401",
+      "amenity": "fuel",
+      "historic": null,
+      "lat": -6.125751,
+      "lon": 106.801747
+    },
+    {
+      "name": "dokter Gigi Fanny liliani",
+      "amenity": "dentist",
+      "historic": null,
+      "lat": -6.119161,
+      "lon": 106.792535
+    },
+    {
+      "name": "Kantor Kesehatan Pelabuhan Kelas 1 Wilayah Kerry Pelabuhan Samudera Muara Baru",
+      "amenity": "clinic",
+      "historic": null,
+      "lat": -6.10293,
+      "lon": 106.801274
+    },
+    {
+      "name": "Klinik Pratama Yakdi Medikal",
+      "amenity": "clinic",
+      "historic": null,
+      "lat": -6.122053,
+      "lon": 106.804201
+    },
+    {
+      "name": "Klinik Umum & Gigi Alam Medika",
+      "amenity": "clinic",
+      "historic": null,
+      "lat": -6.124887,
+      "lon": 106.803459
+    },
+    {
+      "name": "Pondok Kemangi",
+      "amenity": "restaurant",
+      "historic": null,
+      "lat": -6.110973,
+      "lon": 106.79231
+    },
+    {
+      "name": "Pangkep 33",
+      "amenity": "restaurant",
+      "historic": null,
+      "lat": -6.115468,
+      "lon": 106.792288
+    },
+    {
+      "name": "Masjid Bahrul Ulum",
+      "amenity": "place_of_worship",
+      "historic": null,
+      "lat": -6.110829,
+      "lon": 106.80217
+    },
+    {
+      "name": "Food Court",
+      "amenity": "restaurant",
+      "historic": null,
+      "lat": -6.110112,
+      "lon": 106.80161
+    },
+    {
+      "name": "BNI",
+      "amenity": "bank",
+      "historic": null,
+      "lat": -6.100796,
+      "lon": 106.799921
+    },
+    {
+      "name": "Pertamini",
+      "amenity": "fuel",
+      "historic": null,
+      "lat": -6.116585,
+      "lon": 106.803103
+    },
+    {
+      "name": "Pertamini",
+      "amenity": "fuel",
+      "historic": null,
+      "lat": -6.113547,
+      "lon": 106.802698
+    },
+    {
+      "name": "Marlina",
+      "amenity": "clinic",
+      "historic": null,
+      "lat": -6.119772,
+      "lon": 106.803537
+    },
+    {
+      "name": "Pertamini",
+      "amenity": "fuel",
+      "historic": null,
+      "lat": -6.120632,
+      "lon": 106.803707
+    },
+    {
+      "name": "Pertamini",
+      "amenity": "fuel",
+      "historic": null,
+      "lat": -6.120626,
+      "lon": 106.803802
+    },
+    {
+      "name": "Water Reservoir",
+      "amenity": "water_point",
+      "historic": null,
+      "lat": -6.099677,
+      "lon": 106.799318
+    },
+    {
+      "name": "Pertamini",
+      "amenity": "fuel",
+      "historic": null,
+      "lat": -6.124076,
+      "lon": 106.803854
+    },
+    {
+      "name": "J&T",
+      "amenity": "post_office",
+      "historic": null,
+      "lat": -6.124882,
+      "lon": 106.803399
+    },
+    {
+      "name": "BRI",
+      "amenity": "bank",
+      "historic": null,
+      "lat": -6.100985,
+      "lon": 106.799945
+    },
+    {
+      "name": "Seafood front Norway",
+      "amenity": "restaurant",
+      "historic": null,
+      "lat": -6.101305,
+      "lon": 106.799976
+    },
+    {
+      "name": "Refill 99",
+      "amenity": "drinking_water",
+      "historic": null,
+      "lat": -6.112238,
+      "lon": 106.802509
+    },
+    {
+      "name": "Warung Nelayan",
+      "amenity": "restaurant",
+      "historic": null,
+      "lat": -6.100039,
+      "lon": 106.800064
+    },
+    {
+      "name": "Pertamini",
+      "amenity": "fuel",
+      "historic": null,
+      "lat": -6.111849,
+      "lon": 106.802614
+    },
+    {
+      "name": "Polsub Sektor Pluit Timur",
+      "amenity": "police",
+      "historic": null,
+      "lat": -6.112419,
+      "lon": 106.796056
+    },
+    {
+      "name": "Mandiri",
+      "amenity": "bank",
+      "historic": null,
+      "lat": -6.100902,
+      "lon": 106.799932
+    },
+    {
+      "name": "Refill",
+      "amenity": "drinking_water",
+      "historic": null,
+      "lat": -6.115024,
+      "lon": 106.802841
+    },
+    {
+      "name": "Pluit Selatan",
+      "amenity": "bus_station",
+      "historic": null,
+      "lat": -6.125275,
+      "lon": 106.79971
+    },
+    {
+      "name": "RS PLUIT",
+      "amenity": "hospital",
+      "historic": null,
+      "lat": -6.12573,
+      "lon": 106.799492
+    },
+    {
+      "name": "Maximal Auto Detailing",
+      "amenity": "car_wash",
+      "historic": null,
+      "lat": -6.123979,
+      "lon": 106.79396
+    },
+    {
+      "name": "Masjid Jami Nurul Mubin",
+      "amenity": "place_of_worship",
+      "historic": null,
+      "lat": -6.1248,
+      "lon": 106.803717
+    },
+    {
+      "name": "Puskesmas Kelurahan Penjaringan",
+      "amenity": "clinic",
+      "historic": null,
+      "lat": -6.125621,
+      "lon": 106.800746
+    },
+    {
+      "name": "Rumah Sakit Pluit",
+      "amenity": "hospital",
+      "historic": null,
+      "lat": -6.12578,
+      "lon": 106.799532
+    },
+    {
+      "name": "Masjid Ittihadul Muslimin",
+      "amenity": "place_of_worship",
+      "historic": null,
+      "lat": -6.125979,
+      "lon": 106.812904
+    },
+    {
+      "name": "Masjid Daruul Falah",
+      "amenity": "place_of_worship",
+      "historic": null,
+      "lat": -6.125232,
+      "lon": 106.804907
+    },
+    {
+      "name": "Tutor Time Internasional Preschool",
+      "amenity": "school",
+      "historic": null,
+      "lat": -6.113042,
+      "lon": 106.792236
+    }
+  ]
+}

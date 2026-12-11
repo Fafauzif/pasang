@@ -1,0 +1,63 @@
+.atlas-guide{position:fixed;top:88px;left:var(--margin,24px);width:clamp(244px,21vw,300px);display:grid;gap:8px;max-height:calc(100dvh - 158px);z-index:6;pointer-events:none;color:#f6eddb;font:14px/1.42 var(--sans,system-ui);font-variant-numeric:tabular-nums}
+.atlas-guide[hidden],.atlas-guide [hidden]{display:none!important}
+.atlas-controls,.atlas-detail{background:#1b322e;border:1px solid #728174;border-radius:5px;pointer-events:auto;min-height:0;overflow:auto;scrollbar-width:thin}
+.atlas-guide *{box-sizing:border-box}
+.atlas-guide button,.atlas-guide summary{color:inherit;cursor:pointer;font:600 13px/1.28 var(--sans,system-ui);min-height:44px}
+.atlas-guide button{background:transparent;border:0;padding:6px 8px}
+.atlas-guide button:focus-visible,.atlas-guide summary:focus-visible{outline:2px solid #ffdd90;outline-offset:-3px}
+.atlas-guide button:hover{background:#334c40}
+.atlas-lenses{display:flex;border-bottom:1px solid #617467;background:#132a27}
+.atlas-lenses button{width:50%;border-bottom:3px solid transparent}
+.atlas-lenses [aria-pressed=true]{color:#ffdfac;background:#30463b;border-bottom-color:#ffd08d}
+.atlas-ribbon,.atlas-legend{padding:13px 15px}
+.atlas-ribbon h2,.atlas-headline,.atlas-detail h3{font:500 20px/1.22 var(--serif,Georgia);margin:0;color:#fff0d3}
+.atlas-ribbon h2:before{content:'';display:inline-block;width:22px;height:3px;background:#ffe0a2;vertical-align:middle;margin-right:8px}
+.atlas-ribbon p,.atlas-datum,.atlas-observations p{margin:5px 0 0;color:#d6ddce;font-size:12px}
+.atlas-headline strong,.atlas-source-links button,.atlas-depths button{color:#ffdda7}
+.atlas-datum{margin:9px 0 4px;font-family:var(--mono,monospace)}
+.atlas-bands{display:grid;grid-template-columns:1fr 1fr;gap:3px 12px}
+.atlas-band{display:grid;grid-template-columns:9px 1fr auto;gap:5px;align-items:center;font:12px/1.4 var(--mono,monospace)}
+.atlas-band i{height:9px;width:9px}
+.atlas-observations{border-top:1px solid #617467;margin-top:8px}
+.atlas-observations summary,.atlas-sources summary{align-content:center;font-size:12px}
+.atlas-depths,.atlas-source-links{display:grid}
+.atlas-depths button,.atlas-source-links button{text-align:left;font-size:12px;text-decoration:underline;text-underline-offset:3px}
+.atlas-chips{padding:0 4px;display:flex;border-top:1px solid #617467;border-bottom:1px solid #617467}
+.atlas-chips button{flex:auto;min-width:0;font-size:12px;padding:5px}
+.atlas-chips button[aria-pressed=true]{box-shadow:inset 0 -2px 0 #ffdaa0;color:#ffdaa0}
+.atlas-nav{display:flex;justify-content:space-between;padding:0 6px}
+.atlas-nav button{font-size:12px}
+.atlas-detail{padding:4px 14px 5px;overscroll-behavior:contain;max-height:38dvh}
+.atlas-detail header{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.atlas-detail h3{font-size:18px;color:#ffe1ae}
+.atlas-detail header button{flex:none;width:44px;font-size:24px}
+.atlas-detail p{margin:4px 0 10px}
+.atlas-sources{border-top:1px solid #617467}
+.in-map.field-reading .atlas-detail{display:none}
+.in-map #gis,.in-map #dock{display:none!important}
+@media(max-width:700px) and (orientation:portrait){
+ .atlas-guide{top:72px;left:8px;right:8px;width:auto;max-height:calc(100dvh - 132px)}
+ .atlas-controls{max-height:40dvh}
+ .atlas-ribbon,.atlas-legend{padding:9px 12px}
+ .atlas-headline,.atlas-ribbon h2{font-size:17px}
+ .atlas-ribbon p{margin-top:3px}
+ .atlas-bands{grid-template-columns:repeat(4,1fr)}
+ .atlas-band{grid-template-columns:7px auto;gap:0 4px}
+ .atlas-band b{grid-column:2}
+ .atlas-detail{position:fixed;bottom:64px;left:8px;right:8px;max-height:28dvh}
+ .atlas-nav{padding:0 8px}
+ .in-map #mapTools{bottom:8px;left:8px;right:auto}
+ .in-map #mapCredit{bottom:8px;right:8px;max-width:calc(100% - 110px)}
+}
+@media(max-height:560px) and (orientation:landscape){
+ .atlas-guide{top:62px;left:10px;width:235px;max-height:calc(100dvh - 70px)}
+ .atlas-controls{max-height:calc(100dvh - 70px)}
+ .atlas-ribbon,.atlas-legend{padding:7px 10px}
+ .atlas-headline,.atlas-ribbon h2{font-size:16px}
+ .atlas-detail{position:absolute;left:calc(100% + 6px);top:0;width:218px;max-height:calc(100dvh - 70px)}
+ .in-map #mapTools{left:auto;right:10px;bottom:44px}
+ .in-map #mapCredit{left:auto;right:10px;bottom:6px}
+}
+
+.in-map #mapTools{height:44px;top:auto}
+@media(min-width:701px) and (min-height:561px){.in-map #mapTools{top:78px;bottom:auto}}

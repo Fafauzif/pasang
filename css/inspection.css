@@ -1,0 +1,110 @@
+#field-drawer{
+  --field-paper:#f7f1e3;--field-ink:#20352e;--field-rule:#c4c3af;--field-rust:#813e28;
+  position:fixed;z-index:7;top:74px;right:15px;width:min(370px,37vw);max-height:calc(100dvh - 175px);
+  display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box;
+  background:var(--field-paper);border:1px solid #7c8472;box-shadow:0 9px 28px #14282533;color:var(--field-ink);
+  font:400 14px/1.47 var(--sans,Arial,sans-serif);font-variant-numeric:tabular-nums;text-align:left;
+  pointer-events:auto
+}
+#field-drawer[hidden]{display:none}
+#field-drawer *{box-sizing:border-box}
+#field-drawer .field-head{
+  display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:12px 14px 11px 18px;
+  border-top:3px solid var(--field-ink);border-bottom:1px solid var(--field-rule);flex:0 0 auto
+}
+#field-drawer .field-head-text{min-width:0}
+#field-drawer .field-kicker{font:400 12px/1.45 var(--mono,monospace);color:#556150;margin:0 0 3px;letter-spacing:.02em}
+#field-drawer .field-title{font:400 clamp(21px,1.9vw,29px)/1.15 var(--serif,Georgia,serif);letter-spacing:-.025em;margin:0}
+#field-drawer button,#field-drawer a{font:inherit;color:inherit;font-size:14px;line-height:1.4}
+#field-drawer button{border:0;background:none;box-shadow:none;border-radius:0;cursor:pointer;padding:0;min-width:44px;min-height:44px;text-transform:none}
+#field-drawer .field-close{font:400 25px/1 Arial;border:1px solid var(--field-rule);flex:none}
+#field-drawer :is(button,a):focus-visible,#field-drawer .field-body:focus-visible{outline:2px solid var(--field-rust);outline-offset:-2px}
+#field-drawer .field-body{min-height:0;flex:1 1 auto;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#a3aa98 transparent;padding:14px 18px 18px}
+#field-drawer .field-body>p,#field-drawer .field-comparison>p,#field-drawer .field-reading-prompt>p{margin:0 0 12px}
+#field-drawer .field-sub{font:700 13px/1.4 var(--sans,Arial,sans-serif);margin:14px 0 5px;color:var(--field-ink)}
+#field-drawer .field-body>.field-sub:first-child{margin-top:0}
+#field-drawer .field-pair{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:0 0 10px;border-bottom:1px solid var(--field-rule);padding-bottom:10px}
+#field-drawer .field-pair>div:last-child{border-left:1px solid var(--field-rule);padding-left:12px}
+#field-drawer .field-pair dt{font:400 12px/1.45 var(--sans,Arial,sans-serif);color:#4f5f50;margin:0 0 3px}
+#field-drawer .field-pair dd{font:400 22px/1.18 var(--serif,Georgia,serif);margin:0;overflow-wrap:anywhere}
+#field-drawer .field-word-flat dd{font-style:italic;color:var(--field-rust)}
+#field-drawer .field-reading-prompt{border-left:2px solid #a8794c;padding-left:10px}
+#field-drawer .field-reading-prompt>p{font-style:italic}
+#field-drawer .field-foot{display:flex;flex-direction:column;align-items:stretch;border-top:1px solid var(--field-rule);padding:7px 18px 4px;background:#eee9d9;flex:0 0 auto}
+#field-drawer .field-boundary{font:400 12px/1.35 var(--mono,monospace);color:#514b3e;overflow-wrap:anywhere;letter-spacing:0}
+#field-drawer .field-full{text-align:left;min-height:44px;color:var(--field-rust);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#field-drawer .field-citations,#field-drawer .field-inline-links,#field-drawer .field-exit-actions{display:flex;align-items:center;flex-wrap:wrap;gap:0 14px;margin-top:7px}
+#field-drawer .field-citations a,#field-drawer .field-ink-link{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0;color:var(--field-rust);font-weight:700;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+#field-drawer .field-checklist{list-style:none;padding:0;margin:10px 0 15px;border-top:1px solid var(--field-rule)}
+#field-drawer .field-checklist li{padding:0;margin:0;border-bottom:1px solid var(--field-rule)}
+#field-drawer .field-check{display:grid;grid-template-columns:18px 1fr auto;gap:7px;align-items:center;text-align:left;width:100%;padding:5px 0}
+#field-drawer .field-check-status{color:#4f5f50}
+#field-drawer .field-check-action{color:var(--field-rust);font-size:12px}
+#field-drawer .field-check:hover,#field-drawer .field-close:hover{background:#e6e3cf}
+#field-drawer .field-exit-actions{border-top:1px solid var(--field-rule);margin-top:13px}
+@media(max-width:700px){
+  #field-drawer{width:auto;top:auto;right:8px;left:8px;bottom:max(64px,calc(61px + env(safe-area-inset-bottom)));max-height:24.5dvh}
+  #field-drawer .field-head{padding:4px 8px 4px 12px;gap:8px;border-top-width:2px;align-items:center}
+  #field-drawer .field-kicker{font-size:12px;line-height:1.25;margin:0}
+  #field-drawer .field-title{font-size:17px;line-height:1.2}
+  #field-drawer .field-close{border:0}
+  #field-drawer .field-body{padding:8px 12px 10px}
+  #field-drawer .field-pair{margin-bottom:6px;padding-bottom:6px}
+  #field-drawer .field-pair dd{font-size:19px}
+  #field-drawer .field-foot{padding:3px 10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+  #field-drawer .field-boundary{font-size:12px;line-height:1.25}
+  #field-drawer .field-full{font-size:12px;text-align:right;max-width:116px}
+}
+@media(max-height:540px) and (min-width:701px){#field-drawer{top:60px;max-height:calc(100dvh - 135px)}}
+#field-drawer .field-pocket-reading{display:none}
+@media(max-width:700px){
+  #field-drawer .field-pocket-reading{display:block;margin:4px 0 10px}
+  #field-drawer .field-pocket-reading strong{color:var(--field-rust)}
+}
+#field-drawer .field-synthesis-foot{flex:0 0 auto;background:#eee9d9;border-top:1px solid var(--field-rule);padding:2px 14px}
+#field-drawer .field-synthesis-foot .field-exit-actions{margin:0;border:0;display:flex;justify-content:space-between;gap:0 6px}
+#field-drawer .field-synthesis-foot button{font-size:13px}
+#field-drawer #field-title:focus{outline:0}
+
+#field-drawer{
+  top:80px;right:22px;width:min(395px,36vw);max-height:calc(100dvh - 168px);
+  border:1px solid #938f79;border-radius:4px;box-shadow:0 8px 32px #21342c24;
+  font-size:15px;line-height:1.5;
+}
+#field-drawer .field-head{padding:14px 16px 12px 20px;border-top:0}
+#field-drawer .field-kicker{margin:0 0 4px;color:#655b47;letter-spacing:.035em}
+#field-drawer .field-close{border:0;border-radius:50%;font-size:23px;min-width:42px;height:44px}
+#field-drawer .field-title{font-size:28px}
+#field-drawer .field-body{padding:16px 20px}
+#field-drawer .field-sub{font-size:14px}
+#field-drawer .field-reading-prompt{margin:16px 0;border-color:#b7a387;padding-left:12px}
+#field-drawer .field-boundary{border-top:1px solid var(--field-rule);padding-top:11px;margin:8px 0 0;font:400 13px/1.45 var(--sans);color:#53574c}
+#field-drawer .field-foot{display:flex;flex-flow:row wrap;align-items:center;justify-content:flex-end;padding:1px 16px;gap:12px}
+#field-drawer .field-foot .field-full{max-width:none;font-size:14px}
+#field-drawer .field-tabs{display:flex;border-bottom:1px solid var(--field-rule);padding:0 16px;gap:16px}
+#field-drawer .field-tab{color:#525b4d}
+#field-drawer .field-tab[aria-current]{font-weight:700;color:var(--field-rust);box-shadow:inset 0 -2px var(--field-rust)}
+#field-drawer .field-citation-code{font:12px/1.4 var(--mono);letter-spacing:.04em;color:#55594c}
+#field-drawer .field-checklist{margin:0 0 12px}
+#field-drawer .field-library{flex:1 1 auto;display:flex;min-height:0}
+#field-drawer[data-field-mode=library]{height:min(640px,75dvh)}
+#field-drawer .field-check-action{font-size:13px}
+#field-drawer .field-ink-link{line-height:1.4;text-align:left}
+@media(max-width:700px) and (orientation:portrait){
+  #field-drawer{top:auto;right:10px;left:10px;bottom:calc(86px + env(safe-area-inset-bottom));width:auto;max-height:51dvh}
+  #field-drawer .field-head{padding:8px 10px 8px 14px}
+  #field-drawer .field-title{font-size:23px}
+  #field-drawer .field-body{padding:12px 15px}
+  #field-drawer .field-foot{padding-inline:12px}
+}
+@media(max-height:540px) and (orientation:landscape){
+  #field-drawer{right:10px;left:auto;top:65px;width:min(380px,45vw);bottom:auto;max-height:calc(100dvh - 142px)}
+  #field-drawer .field-head{padding:4px 10px 4px 14px;align-items:center}
+  #field-drawer .field-kicker{margin-bottom:1px}
+  #field-drawer .field-title{font-size:21px}
+  #field-drawer .field-body{padding:10px 14px}
+  #field-drawer .field-tabs{flex-shrink:0}
+}
+/* Preserve the reading position when a secondary menu occupies the same edge. */
+body.tools-open #field-drawer,
+body:has(#settings-panel[open]) #field-drawer{visibility:hidden}

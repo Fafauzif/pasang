@@ -1,0 +1,516 @@
+:is(#evidence-dialog,.embedded-archive) {
+  --ev-paper:#f7f3e7;
+  --ev-ink:#20372f;
+  --ev-rust:#913d25;
+  --ev-rule:#c9cbba;
+  --ev-mono:var(--mono,'DM Mono',monospace);
+  --ev-serif:var(--serif,'Fraunces',Georgia,serif);
+  position:fixed;
+  inset:0 0 0 auto;
+  padding:0;
+  border:0;
+  border-left:1px solid var(--ev-ink);
+  width:min(574px,100vw);
+  max-width:100%;
+  height:100dvh;
+  max-height:100dvh;
+  margin:0 0 0 auto;
+  background:var(--ev-paper);
+  color:var(--ev-ink);
+  font:400 15px/1.48 var(--sans,'DM Sans',Arial,sans-serif);
+  text-align:left;
+  box-shadow:-16px 0 62px #11271d28;
+  overflow:hidden;
+  box-sizing:border-box;
+}
+
+:is(#evidence-dialog,.embedded-archive)[open] {
+  display:flex;
+  flex-direction:column;
+}
+
+:is(#evidence-dialog,.embedded-archive)::backdrop {
+  background:rgb(17 31 26 / .39);
+}
+
+:is(#evidence-dialog,.embedded-archive) * {
+  box-sizing:border-box;
+}
+
+:is(#evidence-dialog,.embedded-archive) button,:is(#evidence-dialog,.embedded-archive) input {
+  font:inherit;
+  color:inherit;
+  border-radius:0;
+  text-transform:none;
+  letter-spacing:normal;
+}
+
+:is(#evidence-dialog,.embedded-archive) button {
+  cursor:pointer;
+  background:transparent;
+  border:none;
+  padding:0;
+  min-width:44px;
+  min-height:44px;
+  box-shadow:none;
+}
+
+:is(#evidence-dialog,.embedded-archive) :is(a,button,input,summary):focus-visible {
+  outline:2px solid var(--ev-rust);
+  outline-offset:2px;
+}
+
+:is(#evidence-dialog,.embedded-archive) #ev-title:focus {
+  outline:0;
+}
+
+:is(#evidence-dialog,.embedded-archive) .ev-bar {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  flex:0 0 auto;
+  padding:10px clamp(16px,3.2vw,30px);
+  border-bottom:1px solid var(--ev-ink);
+  height:64px;
+}
+
+:is(#evidence-dialog,.embedded-archive) .ev-home {
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  font:700 16px/1 var(--sans,Arial,sans-serif);
+  letter-spacing:.04em;
+}
+
+:is(#evidence-dialog,.embedded-archive) .ev-home svg {
+  height:21px;
+  width:21px;
+  stroke:currentColor;
+  fill:none;
+  stroke-width:1.5;
+}
+
+:is(#evidence-dialog,.embedded-archive) .ev-bar>span,:is(#evidence-dialog,.embedded-archive) .ev-kicker,:is(#evidence-dialog,.embedded-archive) .ev-code,:is(#evidence-dialog,.embedded-archive) .ev-badge,:is(#evidence-dialog,.embedded-archive) .ev-sub,:is(#evidence-dialog,.embedded-archive) .ev-source small,:is(#evidence-dialog,.embedded-archive) .ev-bound strong {
+  font:400 12px/1.5 var(--ev-mono);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+
+:is(#evidence-dialog,.embedded-archive) .ev-bar>span {
+  border-left:1px solid var(--ev-rule);
+  padding-left:12px;
+}
+
+:is(#evidence-dialog,.embedded-archive) .ev-actions {
+  display:flex;
+  align-items:center;
+  margin-left:auto;
+  gap:6px;
+}
+
+:is(#evidence-dialog,.embedded-archive) .ev-actions button {
+  min-width:44px;
+  height:44px;
+  border:1px solid var(--ev-rule);
+  font:400 12px var(--ev-mono);
+}
+
+:is(#evidence-dialog,.embedded-archive) .ev-actions .ev-cross {
+  border:1px solid var(--ev-ink);
+  font:400 25px/1 Arial;
+}
+
+:is(#evidence-dialog,.embedded-archive) .ev-tabs {
+  display:flex;
+  flex-wrap:wrap;
+  gap:2px 12px;
+  align-items:center;
+  padding:10px clamp(16px,3.2vw,30px);
+  border-bottom:1px solid var(--ev-rule);
+  flex:0 0 auto;
+}
+
+:is(#evidence-dialog,.embedded-archive) .ev-tabs button {
+  font-size:12px;
+  min-height:44px;
+  padding:1px 0;
+}
+
+:is(#evidence-dialog,.embedded-archive) .ev-tabs button[aria-current] {
+  box-shadow:inset 0 -2px var(--ev-rust);
+  color:var(--ev-rust);
+  font-weight:700;
+}
+
+:is(#evidence-dialog,.embedded-archive) .ev-scroll {
+  flex:1 1 0;
+  min-height:0;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  scrollbar-gutter:stable;
+  scrollbar-color:#aeb5a4 transparent;
+}
+
+:is(#evidence-dialog,.embedded-archive) .ev-sheet {
+  max-width:74ch;
+  margin:0 auto;
+  padding:clamp(20px,3vw,35px) clamp(20px,3.4vw,38px) max(40px,env(safe-area-inset-bottom));
+}
+
+:is(#evidence-dialog,.embedded-archive) .ev-back {
+  font:400 12px var(--ev-mono);
+  color:var(--ev-rust);
+  padding:8px 0;
+  margin:0 0 17px;
+}
+
+:is(#evidence-dialog,.embedded-archive) .ev-kicker {
+  margin:0 0 10px;
+  color:#57644f;
+}
+
+:is(#evidence-dialog,.embedded-archive) #ev-title {
+  font:400 clamp(31px,3.4vw,47px)/1.02 var(--ev-serif);
+  letter-spacing:-.045em;
+  margin:0 0 20px;
+  text-wrap:balance;
+  color:var(--ev-ink);
+}
+
+:is(#evidence-dialog,.embedded-archive) p {
+  margin:13px 0;
+  max-width:62ch;
+}
+
+:is(#evidence-dialog,.embedded-archive) .ev-lede {
+  font:400 clamp(19px,2vw,24px)/1.38 var(--ev-serif);
+  letter-spacing:-.017em;
+  margin:20px 0;
+}
+
+:is(#evidence-dialog,.embedded-archive) .ev-badge {
+  display:table;
+  max-width:100%;
+  border:1px solid currentColor;
+  color:#294d48;
+  padding:5px 8px;
+  letter-spacing:.045em;
+  font-size:12px;
+}
+
+:is(#evidence-dialog,.embedded-archive) .ev-badge i {
+  width:7px;
+  height:7px;
+  background:currentColor;
+  display:inline-block;
+  margin-right:6px;
+}
+
+:is(#evidence-dialog,.embedded-archive) .ev-badge span {
+  display:block;
+  letter-spacing:.035em;
+  font-size:12px;
+}
+
+:is(#evidence-dialog,.embedded-archive) .ev-b-author,:is(#evidence-dialog,.embedded-archive) .ev-b-scenario {
+  color:#733e5b;
+}
+
+:is(#evidence-dialog,.embedded-archive) .ev-b-field {
+  color:var(--ev-rust);
+}
+
+:is(#evidence-dialog,.embedded-archive) .ev-sub {
+  border-top:1px solid var(--ev-rule);
+  padding-top:15px;
+  margin:26px 0 8px;
+  font-size:12px;
+  letter-spacing:.09em;
+  font-weight:700;
+}
+
+:is(#evidence-dialog,.embedded-archive) .ev-reading {
+  font:italic 400 19px/1.5 var(--ev-serif);
+}
+
+:is(#evidence-dialog,.embedded-archive) .ev-term {
+  display:inline;
+  line-height:inherit;
+  font:inherit;
+  color:var(--ev-rust);
+  text-decoration:underline dotted;
+  text-underline-offset:3px;
+}
+
+:is(#evidence-dialog,.embedded-archive) .ev-bound {
+  border-left:3px solid #9e7658;
+  padding:10px 12px;
+  background:#eae6d6;
+  margin:23px 0 0;
+  display:grid;
+  gap:5px;
+  color:#4d493f;
+}
+
+:is(#evidence-dialog,.embedded-archive) .ev-bound strong {
+  font-size:12px;
+  letter-spacing:.035em;
+  overflow-wrap:anywhere;
+}
+
+:is(#evidence-dialog,.embedded-archive) .ev-bound span,:is(#evidence-dialog,.embedded-archive) .ev-note {
+  font-size:14px;
+  line-height:1.45;
+}
+
+:is(#evidence-dialog,.embedded-archive) .ev-source {
+  font-size:14px;
+  display:flex;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:5px 12px;
+  margin:12px 0;
+  overflow-wrap:anywhere;
+}
+
+:is(#evidence-dialog,.embedded-archive) .ev-source a {
+  color:var(--ev-rust);
+  font-weight:bold;
+  text-decoration-thickness:1px;
+  text-underline-offset:3px;
+}
+
+:is(#evidence-dialog,.embedded-archive) .ev-rows {
+  margin:12px 0 21px;
+  border-top:1px solid var(--ev-ink);
+}
+
+:is(#evidence-dialog,.embedded-archive) .ev-row {
+  border-bottom:1px solid var(--ev-rule);
+  display:grid;
+  grid-template-columns:3.3em 1fr 16px;
+  gap:9px;
+  align-items:baseline;
+  width:100%;
+  padding:13px 2px;
+  text-align:left;
+}
+
+:is(#evidence-dialog,.embedded-archive) .ev-code {
+  color:var(--ev-rust);
+  min-width:0;
+}
+
+:is(#evidence-dialog,.embedded-archive) .ev-row b {
+  display:block;
+  font-size:15px;
+  line-height:1.35;
+}
+
+:is(#evidence-dialog,.embedded-archive) .ev-row small {
+  display:block;
+  line-height:1.45;
+  margin-top:3px;
+  color:#566054;
+  font-size:14px;
+}
+
+:is(#evidence-dialog,.embedded-archive) .ev-row i {
+  font-style:normal;
+  color:var(--ev-rust);
+}
+
+:is(#evidence-dialog,.embedded-archive) .ev-row:hover,:is(#evidence-dialog,.embedded-archive) .ev-actions button:hover {
+  background:#e9e6d8;
+}
+
+:is(#evidence-dialog,.embedded-archive) .ev-row:hover b,:is(#evidence-dialog,.embedded-archive) .ev-tabs button:hover {
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+
+:is(#evidence-dialog,.embedded-archive) .ev-value {
+  font:400 33px/1.1 var(--ev-serif);
+  margin:21px 0;
+  letter-spacing:-.04em;
+  color:var(--ev-rust);
+}
+
+:is(#evidence-dialog,.embedded-archive) .ev-facts {
+  margin:13px 0;
+  border-top:1px solid var(--ev-rule);
+}
+
+:is(#evidence-dialog,.embedded-archive) .ev-facts>div {
+  display:grid;
+  grid-template-columns:minmax(85px,35%) 1fr;
+  border-bottom:1px solid var(--ev-rule);
+  gap:12px;
+  padding:8px 0;
+}
+
+:is(#evidence-dialog,.embedded-archive) .ev-facts dt {
+  font-size:12px;
+  color:#505d50;
+}
+
+:is(#evidence-dialog,.embedded-archive) .ev-facts dd {
+  font-size:14px;
+  margin:0;
+  overflow-wrap:anywhere;
+}
+
+:is(#evidence-dialog,.embedded-archive) .ev-figure {
+  margin:18px 0 10px;
+}
+
+:is(#evidence-dialog,.embedded-archive) .ev-figure img {
+  display:block;
+  width:100%;
+  height:auto;
+  border:1px solid var(--ev-rule);
+}
+
+:is(#evidence-dialog,.embedded-archive) .ev-figure figcaption {
+  font-size:14px;
+  line-height:1.45;
+  margin-top:5px;
+  color:#55604f;
+}
+
+:is(#evidence-dialog,.embedded-archive) .ev-group {
+  margin:20px 0;
+}
+
+:is(#evidence-dialog,.embedded-archive) .ev-group summary {
+  cursor:pointer;
+  font:400 19px/1.3 var(--ev-serif);
+  padding:6px 0;
+}
+
+:is(#evidence-dialog,.embedded-archive) .ev-group summary small {
+  font:400 12px var(--ev-mono);
+  margin-left:8px;
+}
+
+:is(#evidence-dialog,.embedded-archive) .ev-visit {
+  margin-top:16px;
+  padding:11px 18px;
+  border:1px solid var(--ev-ink);
+  font-size:14px;
+}
+
+:is(#evidence-dialog,.embedded-archive) .ev-search {
+  display:block;
+  font-size:13px;
+  font-weight:bold;
+}
+
+:is(#evidence-dialog,.embedded-archive) .ev-search input {
+  margin-top:6px;
+  display:block;
+  width:100%;
+  background:#fffdf7;
+  border:1px solid var(--ev-rule);
+  padding:10px;
+}
+
+@media(max-width:550px) {
+  :is(#evidence-dialog,.embedded-archive) {
+    width:min(100vw,460px);
+    border-left:0;
+  }
+  :is(#evidence-dialog,.embedded-archive) .ev-bar {
+    height:55px;
+  }
+  :is(#evidence-dialog,.embedded-archive) .ev-tabs {
+    gap:0 10px;
+    padding-block:3px;
+  }
+  :is(#evidence-dialog,.embedded-archive) .ev-tabs button {
+    min-height:44px;
+  }
+  :is(#evidence-dialog,.embedded-archive) .ev-sheet {
+    padding:18px 20px 34px;
+  }
+  :is(#evidence-dialog,.embedded-archive) .ev-back {
+    margin-bottom:9px;
+  }
+}
+
+:is(#evidence-dialog,.embedded-archive)>.ev-bound {
+  flex:0 0 auto;
+  margin:0;
+  padding:10px clamp(16px,3.2vw,30px) max(10px,env(safe-area-inset-bottom));
+  border:0;
+  border-top:1px solid #a99d84;
+  background:#eae6d6;
+  gap:2px;
+}
+
+:is(#evidence-dialog,.embedded-archive)>.ev-bound strong {
+  font-weight:700;
+  letter-spacing:.045em;
+}
+
+:is(#evidence-dialog,.embedded-archive)>.ev-bound span {
+  font-size:12px;
+}
+
+:is(#evidence-dialog,.embedded-archive) summary,:is(#evidence-dialog,.embedded-archive) input {
+  min-height:44px;
+}
+
+:is(#evidence-dialog,.embedded-archive) .ev-group summary {
+  align-content:center;
+}
+
+:is(#evidence-dialog,.embedded-archive) .ev-source a,:is(#evidence-dialog,.embedded-archive) .ev-visit {
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+}
+
+:is(#evidence-dialog,.embedded-archive) .ev-term {
+  display:inline-block;
+  min-width:44px;
+  min-height:44px;
+  vertical-align:baseline;
+}
+
+:is(#evidence-dialog,.embedded-archive) .ev-bound span {
+  font-size:14px;
+  line-height:1.45;
+}
+
+:is(#evidence-dialog,.embedded-archive) .ev-figure figcaption {
+  font-size:14px;
+}
+
+:is(#evidence-dialog,.embedded-archive),.ev-value,.ev-facts {
+  font-variant-numeric:tabular-nums;
+}
+
+:is(#evidence-dialog,.embedded-archive) :is(.ev-code,.ev-value,.ev-facts dt,.ev-facts dd,.ev-kicker,.ev-source small,.ev-badge,.ev-group summary small) {
+  font-variant-numeric:tabular-nums;
+}
+
+/* Reserve the supplied figure dimensions before lazy image decoding. */
+:is(#evidence-dialog,.embedded-archive) .ev-figure a {
+  display:block;
+  min-height:44px;
+}
+.ev-figure img[src$="muara_baru_sentinel2_comparison.png"] {aspect-ratio:3465/1132;}
+.ev-figure img[src$="muara_baru_building_exposure_map.png"] {aspect-ratio:1776/1938;}
+.ev-figure img[src$="muara_baru_climate_1990_2026.png"] {aspect-ratio:2179/1342;}
+:is(#evidence-dialog,.embedded-archive) details.ev-group{padding:6px 9px;border-left:1px solid var(--ev-rule)}
+
+#field-drawer .embedded-archive{
+  display:flex;flex-direction:column;position:static;inset:auto;min-height:0;flex:1 1 auto;
+  height:auto;max-height:none;width:100%;border:0;box-shadow:none;margin:0;
+}
+#field-drawer .embedded-archive .ev-sheet{padding:15px 20px 20px}
+#field-drawer .embedded-archive .ev-back{margin:0;min-height:32px}
+#field-drawer .embedded-archive #ev-title{font-size:26px;margin:4px 0 12px}
+#field-drawer .embedded-archive .ev-lede{font-size:18px}
+#field-drawer .embedded-archive .ev-term{display:inline;min-width:0;min-height:0}
