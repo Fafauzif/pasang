@@ -78,12 +78,12 @@ function hideToast(){const el=document.getElementById('arrival-banner');if(el)el
 const L=(id,en)=>state.lang==='en'?en:id;
 const coarse=matchMedia('(pointer:coarse)');
 function controlsHint(){
-  toast(coarse.matches?L('Jalan: stik kiri. Menoleh: geser layar. Baca kartu: ketuk Baca.','Walk: left stick. Look: drag the screen. Read a card: tap Read.')
-    :L('Jalan: WASD atau panah. Menoleh: seret mouse. Baca kartu: E. Lanjut: Spasi.','Walk: WASD or arrows. Look: drag the mouse. Read a card: E. Next stop: Space.'),11000);
+  toast(coarse.matches?L('Stik kiri untuk berjalan · Geser layar untuk menoleh · Ketuk Baca','Left stick to walk · Drag to look · Tap Read')
+    :L('WASD berjalan · Seret menoleh · E baca · Spasi lanjut','WASD walk · Drag look · E read · Space next'),7500);
 }
 function arrivalToast(stop){
   if(state.mode!=='guided'||stopRead(state.journey,stop))return;
-  toast(L('Kamu sampai di titik '+(stop+1)+'. Tekan E untuk membaca.','You made it to stop '+(stop+1)+'. Press E to read.'),6000);
+  toast(L('Persinggahan '+(stop+1)+' — tekan E untuk membaca.','Stop '+(stop+1)+' — press E to read.'),5000);
 }
 let lastDistance='';
 const headingVec=new THREE.Vector3();
@@ -100,9 +100,9 @@ function updateDistance(){
       const tx=sx-camera.position.x,tz=sz-camera.position.z;
       const turn=Math.atan2(headingVec.x*tz-headingVec.z*tx,headingVec.x*tx+headingVec.z*tz);
       const way=Math.abs(turn)<.5?L('tepat di depan ▲','straight ahead ▲'):Math.abs(turn)>2.4?L('ada di belakangmu ↺','behind you ↺'):turn>0?L('ada di kanan ▶','to your right ▶'):L('◀ ada di kiri','◀ to your left');
-      if(!read&&d<8)text=L('Kamu sudah di titik ini. Tekan E.','You are at the stop. Press E.');
-      else if(!read)text=L(d+' m lagi ke titik '+(idx+1)+', '+way,d+' m to stop '+(idx+1)+', '+way);
-      else text=L('Berikutnya titik '+(idx+1)+', '+d+' m, '+way+'. Atau tekan Spasi.','Next is stop '+(idx+1)+', '+d+' m away, '+way+'. Or press Space.');
+      if(!read&&d<8)text=L('Dekat persinggahan · tekan E','At the stop · press E');
+      else if(!read)text=L(d+' m ke titik '+(idx+1)+' · '+way,d+' m to stop '+(idx+1)+' · '+way);
+      else text=L('Titik '+(idx+1)+' · '+d+' m · Spasi untuk lanjut','Stop '+(idx+1)+' · '+d+' m · Space to continue');
     }
   }
   if(text!==lastDistance){lastDistance=text;el.textContent=text;el.hidden=!text;}
@@ -187,9 +187,6 @@ function changeMap(next){
 function act(action,value){
   switch(action){
     case 'start':
-      if(!state.webgl){openFullRecord();break;}
-      if(!state.started&&world)ui.brief();
-      break;
     case 'begin':
     case 'explore':
       if(!state.webgl){openFullRecord();break;}

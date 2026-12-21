@@ -3,11 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#172d29">
+<meta name="theme-color" content="#0F223D">
 <meta name="description" content="PASANG menelusuri ingatan maritim Muara Baru dan Penjaringan melalui arsip dwibahasa, jejak rob, dan peta GIS interaktif.">
 <title>PASANG | Muara Baru &amp; Penjaringan</title>
 <link rel="icon" type="image/svg+xml" href="assets/pasang-mark.svg">
-<link rel="preload" href="assets/fonts/Fraunces_400Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="css/styles.css">
 <link rel="stylesheet" href="css/archive.css">
 <link rel="stylesheet" href="css/guide.css">
@@ -35,20 +37,20 @@
 </header>
 <main id="intro">
   <section class="cover-copy" aria-labelledby="place-title">
-    <div class="cover-edition"><span data-id="Modul 01" data-en="Module 01">Modul 01</span><span data-id="Jakarta Utara" data-en="North Jakarta">Jakarta Utara</span></div>
-    <h1 id="place-title">Muara Baru<br><em>&amp; Penjaringan</em></h1>
-    <p data-t="lead" class="cover-lead">Ketika tanggul menutup laut, apa yang tersisa dalam ingatan sebuah kampung?</p>
-    <p class="cover-how" data-id="Kamu akan berjalan 450 m di dermaga dan berhenti di 5 titik. Di tiap titik ada kartu pendek untuk dibaca. Sepanjang jalan, kamu mengumpulkan 4 kata yang jarang muncul di data iklim resmi. Sekitar 10 menit." data-en="You walk 450 m along a pier and stop at 5 spots. Each spot has a short card to read. Along the way you collect 4 words that official climate data rarely mentions. About 10 minutes.">Kamu akan berjalan 450 m di dermaga dan berhenti di 5 titik. Di tiap titik ada kartu pendek untuk dibaca. Sepanjang jalan, kamu mengumpulkan 4 kata yang jarang muncul di data iklim resmi. Sekitar 10 menit.</p>
+    <div class="cover-edition"><span data-id="Jakarta Utara · 01" data-en="North Jakarta · 01">Jakarta Utara · 01</span></div>
+    <h1 id="place-title">Muara Baru &amp; Penjaringan</h1>
+    <p data-t="lead" class="cover-lead">Di balik tanggul yang makin tinggi, laut masih hidup dalam ingatan orang-orangnya.</p>
+    <p class="cover-how" data-id="Susuri 450 meter dermaga menuju lima persinggahan. Kumpulkan empat kata pesisir yang tak pernah tercatat di peta iklim resmi." data-en="Walk 450 metres along the pier across five quiet stops. Gather four coastal words official climate records leave behind.">Susuri 450 meter dermaga menuju lima persinggahan. Kumpulkan empat kata pesisir yang tak pernah tercatat di peta iklim resmi.</p>
     <div class="cover-actions">
-      <button id="enter" class="enter" data-action="start" disabled><span data-id="Mulai tur (±10 menit)" data-en="Start the walk (about 10 min)">Mulai tur (±10 menit)</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+      <button id="enter" class="enter" data-action="start" disabled><span data-id="Mulai menyusur" data-en="Begin the walk">Mulai menyusur</span><svg class="icon"><use href="#i-arrow"/></svg></button>
       <div class="cover-links">
-        <button id="free-explore" class="text-route" data-action="explore" disabled><svg class="icon"><use href="#i-locate"/></svg><span data-id="Jelajah sendiri" data-en="Explore on my own">Jelajah sendiri</span></button>
-        <button class="text-route archive-open" data-action="archive"><svg class="icon"><use href="#i-book"/></svg><span data-id="Sumber data" data-en="Sources">Sumber data</span></button>
+        <button id="free-explore" class="text-route" data-action="explore" disabled><svg class="icon"><use href="#i-locate"/></svg><span data-id="Jelajah bebas" data-en="Explore freely">Jelajah bebas</span></button>
+        <button class="text-route archive-open" data-action="archive"><svg class="icon"><use href="#i-book"/></svg><span data-id="Arsip &amp; sumber" data-en="Archive &amp; sources">Arsip &amp; sumber</span></button>
       </div>
     </div>
-    <div class="load-strip" id="loader" aria-live="polite"><progress id="progress" value="0" max="100"></progress><span id="load-status">Memuat ruang 3D…</span></div>
+    <div class="load-strip" id="loader" aria-live="polite"><progress id="progress" value="0" max="100"></progress><span id="load-status">Memuat dermaga…</span></div>
   </section>
-  <p class="cover-colophon"><span>PILMAPRES FIB UI 2027</span><span class="plate-note" data-id="Rekonstruksi kuratorial berbasis arsip" data-en="Curatorial reconstruction from archival sources">Rekonstruksi kuratorial berbasis arsip</span></p>
+  <p class="cover-colophon"><span>PILMAPRES FIB UI 2027</span></p>
 </main>
 
 <dialog id="orientation" aria-labelledby="orientation-title" aria-describedby="orientation-route orientation-instructions">

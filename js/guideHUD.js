@@ -2,18 +2,30 @@ import {stopRead} from './journey.js';
 
 const copy={
   id:{
-    chapter:'Bab',trail:'Kata',read:'Baca',skip:'Lewati titik ini',back:'Kembali',synthesis:'Sintesis',
-    explore:'Jelajah sendiri',guided:'Kembali ke tur',map:'Peta GIS',terms:'kata terkumpul',
+    chapter:'Bab',trail:'Kata',read:'Baca',skip:'Lewati',back:'Kembali',synthesis:'Sintesis',
+    explore:'Jelajah bebas',guided:'Kembali ke alur',map:'Peta GIS',terms:'kata tersimpan',
     chapters:['Pelabuhan','Tanggul','Warisan & kampung','Anjungan 2045'],
-    objectives:['Titik 1/5: jalan ke lingkaran di dermaga, lalu tekan E.','Titik 2/5: lanjut ke tanggul, berhenti di lingkaran, lalu tekan E.','Titik 3/5: masuk ke kampung, cari rumah panggung, lalu tekan E.','Titik 4/5: terus jalan sampai langgar kecil di tepi kampung, lalu tekan E.','Titik 5/5: tekan E untuk membaca skenario 2045, lalu buka Sintesis.'],
+    objectives:[
+      'Singgah 1/5 · Dekati dermaga, lalu tekan E.',
+      'Singgah 2/5 · Menuju tanggul kampung, tekan E.',
+      'Singgah 3/5 · Temukan rumah panggung, tekan E.',
+      'Singgah 4/5 · Berhenti di langgar tepi kampung, tekan E.',
+      'Singgah 5/5 · Baca skenario 2045, lalu buka Sintesis.'
+    ],
     names:['tris','banjir rob','rumah panggung','langgar','skenario 2045'],
     destinations:['Ke tanggul','Ke rumah panggung','Ke langgar','Ke anjungan 2045']
   },
   en:{
-    chapter:'Chapter',trail:'Words',read:'Read',skip:'Skip this stop',back:'Back',synthesis:'Synthesis',
-    explore:'Explore on my own',guided:'Back to the walk',map:'GIS map',terms:'words collected',
+    chapter:'Chapter',trail:'Words',read:'Read',skip:'Skip',back:'Back',synthesis:'Synthesis',
+    explore:'Explore freely',guided:'Back to walk',map:'GIS map',terms:'words gathered',
     chapters:['Harbour','Seawall','Heritage & kampung','2045 overlook'],
-    objectives:['Stop 1/5: walk to the circle on the quay, then press E.','Stop 2/5: keep going to the seawall, stand in the circle, then press E.','Stop 3/5: head into the kampung, find the stilt house, then press E.','Stop 4/5: keep walking to the small prayer house at the edge of the kampung, then press E.','Stop 5/5: press E to read the 2045 scenario, then open Synthesis.'],
+    objectives:[
+      'Stop 1/5 · Approach the quay, then press E.',
+      'Stop 2/5 · Follow the seawall edge, press E.',
+      'Stop 3/5 · Find the stilt house, press E.',
+      'Stop 4/5 · Pause by the langgar, press E.',
+      'Stop 5/5 · Read the 2045 scenario, then open Synthesis.'
+    ],
     names:['tris','banjir rob','stilt house','langgar','2045 scenario'],
     destinations:['To the seawall','To the stilt house','To the langgar','To the 2045 overlook']
   }

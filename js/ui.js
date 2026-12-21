@@ -2,26 +2,26 @@ import { createGuideHUD } from './guideHUD.js';
 
 const copy = {
   id: {
-    shortArchive:'Arsip', colophon:'Modul 01 · Jakarta Utara · PILMAPRES FIB UI 2027', archive:'Sumber data', lead:'Ketika tanggul menutup laut, apa yang tersisa dalam ingatan sebuah kampung?',
-    enter:'Mulai tur (±10 menit)', fiction:'Adegan ditafsirkan dari arsip.', settings:'Pengaturan', quality:'Kualitas visual',
-    low:'Rendah', balanced:'Seimbang', high:'Tinggi', reduce:'Kurangi gerakan', sound:'Suasana pesisir', audioOn:'Aktif', audioOff:'Senyap', controls:'Panduan navigasi',
-    keys:'Jalan: WASD atau panah. Menoleh: seret mouse. E: baca kartu terdekat. Spasi: baca kartu, lalu lanjut ke titik berikutnya. M: peta. R: arsip. Di Mode Jelajah, 1/2/3 pilih tahun dan L ganti tampilan. Di peta, seret untuk memutar dan gulir untuk zoom.',
-    touch:'Jalan: stik di kiri bawah. Menoleh: geser layar. Ketuk Baca untuk membuka kartu. Di peta, geser untuk memutar dan pakai + atau − untuk zoom.',
-    time:'Tahun', lens:'Tampilan', memory:'Cerita', map:'Peta GIS', back:'Kembali ke jalur', inspect:'Baca kartu', gis:'GIS & satelit',
-    transect:'Potongan elevasi', schematicHint:'Peta GIS menampilkan elevasi tapak bangunan.', rates:'Survei 2023, dilaporkan 2026. Muara Baru ≈10 cm/tahun. Rerata Jakarta ≈4 cm/tahun.', readMap:'Buka peta elevasi ↗', elevation:'Elevasi tapak', dem:'DEM · kelas bertingkat',demScenario:'Sorotan menandai tapak ≤ +2 m. Skenario pasut berasal dari Sunda Kelapa.', loading:'Memuat ruang 3D', noWebGL:'Tampilan 3D tidak tersedia. Arsip teks dapat dibaca.',
-    scenario:'Sunda Kelapa · +117 cm dari MSL 2021. Skenario bersyarat, bukan prakiraan kedalaman jalan.',
-    chapter:'BAB', chapters:'Bab pesisir', close:'Tutup pengaturan', period:'1990-an', mapName:'Muara Baru', mapSheet:'PETA GIS', eraSlider:'Jelajahi linimasa', zoomIn:'Perbesar', zoomOut:'Perkecil', viewLabel:'Pesisir Muara Baru dan Penjaringan, ruang tiga dimensi',
+    shortArchive:'Arsip', colophon:'PILMAPRES FIB UI 2027', archive:'Arsip & sumber', lead:'Di balik tanggul yang makin tinggi, laut masih hidup dalam ingatan orang-orangnya.',
+    enter:'Mulai menyusur', fiction:'Rekonstruksi kuratorial berbasis arsip.', settings:'Pengaturan', quality:'Kualitas visual',
+    low:'Rendah', balanced:'Seimbang', high:'Tinggi', reduce:'Kurangi gerakan', sound:'Suara pesisir', audioOn:'Aktif', audioOff:'Senyap', controls:'Panduan gerak',
+    keys:'WASD atau panah untuk berjalan · Seret mouse untuk menoleh · E untuk membaca · Spasi untuk lanjut · M untuk peta GIS · R untuk arsip.',
+    touch:'Stik kiri untuk berjalan · Geser layar untuk menoleh · Ketuk Baca untuk membuka kartu.',
+    time:'Tahun', lens:'Lensa', memory:'Ingatan', map:'Peta GIS', back:'Kembali ke dermaga', inspect:'Baca', gis:'GIS & satelit',
+    transect:'Potongan elevasi', schematicHint:'Elevasi tapak bangunan dari data GIS.', rates:'Survei 2023 · Muara Baru ≈10 cm/tahun · Rerata Jakarta ≈4 cm/tahun.', readMap:'Buka peta elevasi', elevation:'Elevasi tapak', dem:'DEM · kelas bertingkat',demScenario:'Sorotan menandai tapak ≤ +2 m. Skenario pasut merujuk Sunda Kelapa.', loading:'Memuat dermaga', noWebGL:'Tampilan 3D tidak tersedia. Arsip teks tetap dapat dibaca.',
+    scenario:'Sunda Kelapa · +117 cm dari MSL 2021 (skenario bersyarat).',
+    chapter:'BAB', chapters:'Persinggahan pesisir', close:'Tutup pengaturan', period:'1990-an', mapName:'Muara Baru', mapSheet:'PETA GIS', eraSlider:'Linimasa', zoomIn:'Perbesar', zoomOut:'Perkecil', viewLabel:'Pesisir Muara Baru dan Penjaringan dalam ruang tiga dimensi',
     titles:['Pelabuhan Muara Baru','Tanggul Kampung Pojok','Warisan & kampung','Anjungan 2045']
   },
   en: {
-    shortArchive:'Archive', colophon:'Module 01 · North Jakarta · PILMAPRES FIB UI 2027', archive:'Sources', lead:'When a seawall closes off the sea, what does a coastal neighbourhood remember?',
-    enter:'Start the walk (about 10 min)', fiction:'Scenes interpreted from the archive.', settings:'Settings', quality:'Visual quality', low:'Low', balanced:'Balanced', high:'High', reduce:'Reduce motion', sound:'Coastal soundscape', audioOn:'On', audioOff:'Muted', controls:'Navigation guide',
-    keys:'Walk: WASD or arrows. Look: drag the mouse. E: read the nearest card. Space: read the card, then move on to the next stop. M: map. R: archive. In Explore mode, 1/2/3 pick the year and L switches the view. On the map, drag to rotate and scroll to zoom.',
-    touch:'Walk: stick at bottom left. Look: drag the screen. Tap Read to open a card. On the map, drag to rotate and use + or − to zoom.',
-    time:'Year', lens:'View', memory:'Story', map:'GIS map', back:'Back to the path', inspect:'Read card', gis:'GIS & satellite',
-    transect:'Elevation cross-section', schematicHint:'The GIS map shows building site elevations.', rates:'2023 survey, reported in 2026. Muara Baru ≈10 cm/yr. Jakarta mean ≈4 cm/yr.', readMap:'Open elevation map ↗', elevation:'Site elevation', dem:'DEM · successive bands',demScenario:'Rims mark sites ≤ +2 m. The tide scenario comes from Sunda Kelapa.', loading:'Loading the waterfront', noWebGL:'3D view unavailable. The text archive is available.',
-    scenario:'Sunda Kelapa · +117 cm vs 2021 MSL. Conditional scenario, not a street-depth forecast.',
-    chapter:'CHAPTER', chapters:'Waterfront chapters', close:'Close settings', period:'1990s', mapName:'Muara Baru', mapSheet:'GIS MAP', eraSlider:'Explore the timeline', zoomIn:'Zoom in', zoomOut:'Zoom out', viewLabel:'Muara Baru and Penjaringan waterfront, three-dimensional view',
+    shortArchive:'Archive', colophon:'PILMAPRES FIB UI 2027', archive:'Archive & sources', lead:'Behind a rising seawall, the sea still lingers in the words of those who lived beside it.',
+    enter:'Begin the walk', fiction:'Curatorial reconstruction from archival sources.', settings:'Settings', quality:'Visual quality', low:'Low', balanced:'Balanced', high:'High', reduce:'Reduce motion', sound:'Coastal sound', audioOn:'On', audioOff:'Muted', controls:'Controls',
+    keys:'WASD or arrows to walk · Drag mouse to look · E to read · Space for next stop · M for GIS map · R for archive.',
+    touch:'Left stick to walk · Drag screen to look · Tap Read to open a card.',
+    time:'Year', lens:'Lens', memory:'Memory', map:'GIS map', back:'Back to the pier', inspect:'Read', gis:'GIS & satellite',
+    transect:'Elevation profile', schematicHint:'Building site elevations from GIS data.', rates:'2023 survey · Muara Baru ≈10 cm/yr · Jakarta mean ≈4 cm/yr.', readMap:'Open elevation map', elevation:'Site elevation', dem:'DEM · elevation bands',demScenario:'Highlights mark sites ≤ +2 m. Tide scenario references Sunda Kelapa.', loading:'Loading the pier', noWebGL:'3D view unavailable. The text archive remains open.',
+    scenario:'Sunda Kelapa · +117 cm vs 2021 MSL (conditional scenario).',
+    chapter:'CHAPTER', chapters:'Coastal stops', close:'Close settings', period:'1990s', mapName:'Muara Baru', mapSheet:'GIS MAP', eraSlider:'Timeline', zoomIn:'Zoom in', zoomOut:'Zoom out', viewLabel:'Muara Baru and Penjaringan waterfront in three dimensions',
     titles:['Muara Baru harbour','Kampung Pojok seawall','Heritage & kampung','2045 overlook']
   }
 };
