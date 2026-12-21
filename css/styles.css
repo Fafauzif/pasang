@@ -414,11 +414,11 @@ button,kbd,small,summary {
   width:max-content;
   min-width:252px;
   max-width:calc(100vw - 32px);
-  background:#f7f1df;
+  background:var(--paper);
   color:var(--ink);
-  border-radius:4px;
+  border-radius:18px;
   overflow:hidden;
-  box-shadow:0 8px 26px #10251c35;
+  box-shadow:var(--shadow-soft);
   z-index:12;
   pointer-events:auto;
 }
@@ -428,9 +428,9 @@ button,kbd,small,summary {
   align-items:center;
   width:100%;
   gap:13px;
-  padding:4px 15px;
+  padding:8px 15px;
   text-align:left;
-  border-bottom:1px solid #cfcbb9;
+  border:0;
 }
 
 #chapters button:last-child {
@@ -438,16 +438,17 @@ button,kbd,small,summary {
 }
 
 #chapters [aria-current] {
-  background:#e7ddc4;
+  background:#E8F1FC;
+  color:var(--accent);
 }
 
 .chapter-num {
-  font:12px var(--mono);
-  color:#8f3b22;
+  font:700 12px var(--sans);
+  color:var(--accent);
 }
 
 .chapter-n {
-  font:17px/1.2 var(--serif);
+  font:600 15px/1.25 var(--sans);
 }
 
 #chapters i {

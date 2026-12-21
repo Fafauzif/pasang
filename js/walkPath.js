@@ -103,13 +103,33 @@ export function createWalkPath(T,root,floor){
   });
   let lang=null,visible=false,current=0,visited=new Set(),reduced=false,show=true;
   // A tall soft light marks the stop to walk to, so it stays visible from far down the pier.
-  const beam=new T.Mesh(new T.CylinderGeometry(.24,.24,36,14,1,true),new T.MeshBasicMaterial({color:'#ffd27a',transparent:true,opacity:.32,depthWrite:false,fog:false,side:T.DoubleSide}));
+  const beam=new T.Mesh(new T.CylinderGeometry(.22,.22,36,14,1,true),new T.MeshBasicMaterial({color:'#fff3d6',transparent:true,opacity:.26,depthWrite:false,fog:false,side:T.DoubleSide}));
   beam.userData.skipInk=true;beam.userData.skipPicking=true;beam.visible=false;group.add(beam);
   const termKeys=['tris','rob','rumah panggung','langgar'];let readStops=new Set();
   function aimBeam(){
     if(readStops.has(current)&&current===4){beam.visible=false;return;}
     const idx=readStops.has(current)?Math.min(4,current+1):current,[x,z]=guidedStops[idx].marker;
     beam.position.set(x,floor(x,z)+18,z);beam.visible=true;
+  }
+  function makeStopBubble(T,num){
+    const cv=document.createElement('canvas');cv.width=192;cv.height=192;
+    const ctx=cv.getContext('2d');
+    ctx.clearRect(0,0,192,192);
+    // Frosted navy pill with crisp white ring
+    ctx.fillStyle='rgba(15,34,61,0.92)';
+    ctx.beginPath();ctx.arc(96,74,50,0,Math.PI*2);ctx.fill();
+    ctx.lineWidth=6;ctx.strokeStyle='#F8FBFF';ctx.stroke();
+    // Number
+    ctx.fillStyle='#FFFFFF';ctx.font='700 54px "Plus Jakarta Sans",system-ui,sans-serif';
+    ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(num),96,77);
+    // Downward gold chevron pointer
+    ctx.fillStyle='#F6CE88';
+    ctx.beginPath();ctx.moveTo(74,132);ctx.lineTo(118,132);ctx.lineTo(96,164);ctx.closePath();ctx.fill();
+    const tex=new T.CanvasTexture(cv);tex.colorSpace=T.SRGBColorSpace;
+    const sprite=new T.Sprite(new T.SpriteMaterial({map:tex,transparent:true,depthTest:true,depthWrite:false}));
+    sprite.scale.set(0.86,0.86,1);
+    sprite.userData.skipInk=true;sprite.userData.skipPicking=true;
+    return sprite;
   }
   const stations=guidedStops.map((stop,i)=>{
     const [x,z]=stop.marker,holder=new T.Group();holder.position.set(x,floor(x,z)+.063,z);group.add(holder);
@@ -118,12 +138,13 @@ export function createWalkPath(T,root,floor){
       const o=new T.Mesh(geom,new T.MeshBasicMaterial({color:colour,side:T.DoubleSide,depthWrite:false,transparent:true}));
       o.rotation.x=-Math.PI/2;o.userData.skipInk=true;holder.add(o);return o;
     };
-    const base=disk(0,.43,'#4e6558');base.position.y=.003;
-    const rim=disk(.34,.417,'#c5cfab');rim.position.y=.008;
-    const pulse=disk(.48,.53,'#f6ce88');pulse.position.y=.011;
-    const letter=label(T,.51,.51);letter.mesh.material.transparent=true;letter.mesh.material.depthWrite=false;letter.mesh.rotation.x=-Math.PI/2;letter.mesh.position.y=.014;holder.add(letter.mesh);
-    letter.ctx.clearRect(0,0,letter.w,letter.h);letter.ctx.fillStyle='#f7dfb3';letter.ctx.font='bold 670px serif';letter.ctx.textAlign='center';letter.ctx.textBaseline='middle';letter.ctx.fillText(String(i+1),512,565);letter.texture.needsUpdate=true;
-    return {holder,rim,pulse,base,visited:false};
+    const base=disk(0,.56,'#0F223D');base.position.y=.003;
+    const rim=disk(.46,.54,'#F8FBFF');rim.position.y=.008;
+    const pulse=disk(.62,.69,'#F6CE88');pulse.position.y=.011;
+    const letter=label(T,.60,.60);letter.mesh.material.transparent=true;letter.mesh.material.depthWrite=false;letter.mesh.rotation.x=-Math.PI/2;letter.mesh.position.y=.014;holder.add(letter.mesh);
+    letter.ctx.clearRect(0,0,letter.w,letter.h);letter.ctx.fillStyle='#FFFFFF';letter.ctx.font='700 660px "Plus Jakarta Sans",system-ui,sans-serif';letter.ctx.textAlign='center';letter.ctx.textBaseline='middle';letter.ctx.fillText(String(i+1),512,565);letter.texture.needsUpdate=true;
+    const bubble=makeStopBubble(T,i+1);bubble.position.y=1.55;holder.add(bubble);
+    return {holder,rim,pulse,base,bubble,visited:false};
   });
   function print(l){
     if(lang===l)return;lang=l;
@@ -149,20 +170,22 @@ export function createWalkPath(T,root,floor){
     group.visible=visible&&show;
     aimBeam();
     stations.forEach((v,i)=>{
-      v.visited=visited.has(i);v.rim.material.color.set(v.visited?'#aaa781':i===current?'#efc580':'#b3d4b0');
-      v.base.material.color.set(v.visited?'#506e63':'#435e51');
+      v.visited=visited.has(i);v.rim.material.color.set(v.visited?'#94A3B8':i===current?'#F6CE88':'#F8FBFF');
+      v.base.material.color.set(v.visited?'#334155':'#0F223D');
       v.pulse.visible=!v.visited;
+      v.bubble.visible=!v.visited;
     });
   }
   function update(t,water) {
     tide.value=water;
-    beam.material.opacity=reduced?.3:.26+.1*Math.sin(t*2.6);
+    beam.material.opacity=reduced?.22:.18+.08*Math.sin(t*2.6);
     if(!group.visible)return;
     stations.forEach((v,i)=>{
       const [x,z]=guidedStops[i].marker;v.holder.position.y=Math.max(floor(x,z)+.063,water+.066);
       if(!v.visited){
         const f=reduced?.45:(Math.sin(t*2.3-i*.34)+1)*.5;
-        v.pulse.scale.setScalar(1.03+.26*f);v.pulse.material.opacity=.76-.32*f;
+        v.pulse.scale.setScalar(1.03+.26*f);v.pulse.material.opacity=.82-.34*f;
+        v.bubble.position.y=reduced?1.55:1.52+.18*Math.sin(t*2.6-i*.5);
       }
     });
   }

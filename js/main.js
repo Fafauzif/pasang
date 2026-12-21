@@ -83,7 +83,7 @@ function controlsHint(){
 }
 function arrivalToast(stop){
   if(state.mode!=='guided'||stopRead(state.journey,stop))return;
-  toast(L('Persinggahan '+(stop+1)+' — tekan E untuk membaca.','Stop '+(stop+1)+' — press E to read.'),5000);
+  toast(L('Tekan E untuk membaca.','Press E to read.'),4500);
 }
 let lastDistance='';
 const headingVec=new THREE.Vector3();
@@ -99,10 +99,10 @@ function updateDistance(){
       camera.getWorldDirection(headingVec);
       const tx=sx-camera.position.x,tz=sz-camera.position.z;
       const turn=Math.atan2(headingVec.x*tz-headingVec.z*tx,headingVec.x*tx+headingVec.z*tz);
-      const way=Math.abs(turn)<.5?L('tepat di depan ▲','straight ahead ▲'):Math.abs(turn)>2.4?L('ada di belakangmu ↺','behind you ↺'):turn>0?L('ada di kanan ▶','to your right ▶'):L('◀ ada di kiri','◀ to your left');
-      if(!read&&d<8)text=L('Dekat persinggahan · tekan E','At the stop · press E');
-      else if(!read)text=L(d+' m ke titik '+(idx+1)+' · '+way,d+' m to stop '+(idx+1)+' · '+way);
-      else text=L('Titik '+(idx+1)+' · '+d+' m · Spasi untuk lanjut','Stop '+(idx+1)+' · '+d+' m · Space to continue');
+      const way=Math.abs(turn)<.5?L('tepat di depan ▲','straight ahead ▲'):Math.abs(turn)>2.4?L('di belakangmu ↺','behind you ↺'):turn>0?L('di kanan ▶','to your right ▶'):L('◀ di kiri','◀ to your left');
+      if(!read&&d<8)text=L('Tekan E untuk membaca','Press E to read');
+      else if(!read)text=L(d+' m · '+way,d+' m · '+way);
+      else text=L(d+' m · Spasi untuk lanjut',d+' m · Space to continue');
     }
   }
   if(text!==lastDistance){lastDistance=text;el.textContent=text;el.hidden=!text;}
@@ -155,7 +155,14 @@ function travelTo(index,{initial=false,term=null}={}){
     if(term&&!inspection?.isOpen())openRecord(term);
     renderUI();
   };
-  fly(dest,initial||state.reduced||wasMap?0:1.15,arrive,'street');
+  if(initial&&!state.reduced&&index===0){
+    const [mx,mz]=dest.marker;
+    camera.position.set(...dest.position);
+    camera.lookAt(...dest.target);
+    fly({position:dest.position,target:[mx,1.45,mz]},1.35,arrive,'street');
+  }else{
+    fly(dest,initial||state.reduced||wasMap?0:1.15,arrive,'street');
+  }
   renderUI();
 }
 function interruptMotion(){

@@ -28,7 +28,11 @@
 }
 #field-drawer .field-close:hover{background:#DCE8F6;color:var(--field-ink)}
 #field-drawer :is(button,a):focus-visible,#field-drawer .field-body:focus-visible{outline:2.5px solid #3B82F6;outline-offset:2px}
-#field-drawer .field-body{min-height:0;flex:1 1 auto;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#B7C7DC transparent;padding:8px 24px 20px}
+#field-drawer .field-body{min-height:0;flex:1 1 auto;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(74,94,122,0.32) transparent;padding:8px 24px 26px}
+#field-drawer .field-body::-webkit-scrollbar{width:5px}
+#field-drawer .field-body::-webkit-scrollbar-track{background:transparent}
+#field-drawer .field-body::-webkit-scrollbar-thumb{background:rgba(74,94,122,0.28);border-radius:999px}
+#field-drawer .field-body::-webkit-scrollbar-thumb:hover{background:rgba(29,78,137,0.45)}
 #field-drawer .field-body>p,#field-drawer .field-comparison>p,#field-drawer .field-reading-prompt>p{margin:0 0 12px;color:var(--field-ink)}
 #field-drawer .field-sub{font:700 12px/1.3 var(--sans,sans-serif);letter-spacing:0.06em;text-transform:uppercase;margin:18px 0 6px;color:var(--field-muted)}
 #field-drawer .field-body>.field-sub:first-child{margin-top:0}
@@ -40,7 +44,7 @@
 #field-drawer .field-word-flat dd{font-style:normal;color:var(--field-accent)}
 #field-drawer .field-reading-prompt{border:0;background:var(--field-tint);border-radius:14px;padding:14px 16px;margin:14px 0}
 #field-drawer .field-reading-prompt>p{font-style:normal;font-weight:500;margin:0;color:var(--field-ink)}
-#field-drawer .field-foot{display:flex;flex-flow:row wrap;align-items:center;justify-content:flex-end;border:0;padding:10px 20px 14px;gap:10px;background:rgba(238,244,251,0.72);flex:0 0 auto}
+#field-drawer .field-foot{display:flex;flex-flow:row wrap;align-items:center;justify-content:flex-end;border:0;padding:12px 22px 16px;gap:10px;background:rgba(238,244,251,0.78);flex:0 0 auto}
 #field-drawer .field-boundary{border:0;padding:10px 12px;margin:12px 0 0;background:var(--field-tint);border-radius:12px;font:400 12.5px/1.45 var(--sans);color:var(--field-muted);overflow-wrap:anywhere}
 #field-drawer .field-full{text-align:left;min-height:40px;padding:0 16px;background:var(--field-accent);color:#FFFFFF;font-weight:600;font-size:13px;border-radius:999px;text-decoration:none}
 #field-drawer .field-full:hover{background:#163D6C}

@@ -6,11 +6,11 @@ const copy={
     explore:'Jelajah bebas',guided:'Kembali ke alur',map:'Peta GIS',terms:'kata tersimpan',
     chapters:['Pelabuhan','Tanggul','Warisan & kampung','Anjungan 2045'],
     objectives:[
-      'Singgah 1/5 · Dekati dermaga, lalu tekan E.',
-      'Singgah 2/5 · Menuju tanggul kampung, tekan E.',
-      'Singgah 3/5 · Temukan rumah panggung, tekan E.',
-      'Singgah 4/5 · Berhenti di langgar tepi kampung, tekan E.',
-      'Singgah 5/5 · Baca skenario 2045, lalu buka Sintesis.'
+      'Dekati dermaga, lalu tekan E.',
+      'Menuju tanggul kampung, tekan E.',
+      'Temukan rumah panggung, tekan E.',
+      'Berhenti di langgar tepi kampung, tekan E.',
+      'Baca skenario 2045, lalu buka Sintesis.'
     ],
     names:['tris','banjir rob','rumah panggung','langgar','skenario 2045'],
     destinations:['Ke tanggul','Ke rumah panggung','Ke langgar','Ke anjungan 2045']
@@ -20,11 +20,11 @@ const copy={
     explore:'Explore freely',guided:'Back to walk',map:'GIS map',terms:'words gathered',
     chapters:['Harbour','Seawall','Heritage & kampung','2045 overlook'],
     objectives:[
-      'Stop 1/5 · Approach the quay, then press E.',
-      'Stop 2/5 · Follow the seawall edge, press E.',
-      'Stop 3/5 · Find the stilt house, press E.',
-      'Stop 4/5 · Pause by the langgar, press E.',
-      'Stop 5/5 · Read the 2045 scenario, then open Synthesis.'
+      'Approach the quay, then press E.',
+      'Follow the seawall edge, press E.',
+      'Find the stilt house, press E.',
+      'Pause by the langgar, press E.',
+      'Read the 2045 scenario, then open Synthesis.'
     ],
     names:['tris','banjir rob','stilt house','langgar','2045 scenario'],
     destinations:['To the seawall','To the stilt house','To the langgar','To the 2045 overlook']
@@ -51,7 +51,8 @@ export function createGuideHUD(){
     write(notebook.querySelector('.notebook-title'),t.trail);
     write(notebook.querySelector('.notebook-count'),j.discovered.length+'/4');
     notebook.setAttribute('aria-label',t.trail+' · '+j.discovered.length+'/4 '+t.terms);
-    write($('#zoneNo'),state.aerial?t.map:t.chapter+' '+String(zone+1).padStart(2,'0')+'/04');
+    write($('#zoneNo'),state.aerial?t.map:'');
+    $('#zoneNo').hidden=!state.aerial;
     write($('#viewName'),state.aerial?'Muara Baru':t.chapters[zone]+(zone===3&&era==='2045'?'':' · '+era));
     write($('.objective-question'),t.objectives[stop]);
     $('#guided-objective').hidden=!guided;

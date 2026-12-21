@@ -81,8 +81,8 @@ export function createControls({canvas,camera,state,act,blocked,getWorld,getMap,
     } else {
       stopFlight();
       rotation.setFromQuaternion(camera.quaternion);
-      rotation.y -= dx*0.004;
-      rotation.x=THREE.MathUtils.clamp(rotation.x-dy*0.0033,-1.28,1.28);
+      rotation.y -= dx*0.0016;
+      rotation.x=THREE.MathUtils.clamp(rotation.x-dy*0.0013,-1.28,1.28);
       rotation.z=0;
       camera.quaternion.setFromEuler(rotation);
     }

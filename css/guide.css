@@ -177,8 +177,10 @@ button,a,summary {-webkit-tap-highlight-color:transparent;}
   padding:10px 18px 8px;text-transform:uppercase;border:0;
 }
 #chapters .route-length b {font:700 11.5px/1 var(--sans);color:var(--accent);}
-#chapters button {padding:8px 18px;border-radius:10px;margin:1px 6px;width:calc(100% - 12px);transition:background .15s ease;}
+#chapters button {padding:9px 16px;border-radius:12px;margin:2px 6px;width:calc(100% - 12px);border:0;transition:background .15s ease;}
 #chapters button:hover {background:#EEF4FB;}
+#chapters button[aria-current] {background:#E8F1FC;color:var(--accent);}
+#chapters button[aria-current] .chapter-n {color:var(--accent);}
 #compare-station {
   pointer-events:auto;color:var(--accent);background:var(--glass-light);
   backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
